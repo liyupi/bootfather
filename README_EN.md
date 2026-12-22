@@ -192,7 +192,7 @@ mvn -q install -DskipTests && mvn -pl bootfather-server spring-boot:run
 cd ui-admin && pnpm install && pnpm dev
 ```
 
-Once started, open `http://localhost:5173` for the admin console and `http://localhost:8080/scalar` for the interactive OpenAPI 3.1 documentation covering 173 endpoints. Three seeded accounts (`admin` / `Admin@2026!`, `eng_lead` / `Lead@2026!`, and `fin_staff` / `Staff@2026!`) let you test row-level data scopes and cross-department RAG isolation immediately. Run `./scripts/verify-all.sh` to execute the complete six-gate anti-regression suite including ArchUnit, dual-database integration tests, and 200-concurrency virtual thread benchmarks. An interactive project generator CLI (`create-bootfather`) is also preparing for npm release.
+Once started, open `http://localhost:5173` for the admin console and `http://localhost:8080/scalar` for the interactive OpenAPI 3.1 documentation covering 173 endpoints. Three seeded accounts (`admin` / `Admin@2026!`, `eng_lead` / `Lead@2026!`, and `fin_staff` / `Staff@2026!`) let you test row-level data scopes and cross-department RAG isolation immediately. Run `./scripts/verify-all.sh` to execute the complete six-gate anti-regression suite including ArchUnit, dual-database integration tests, and 200-concurrency virtual thread benchmarks. All 15 Java modules (`com.bootfather:bootfather-parent:1.2.0`) are published to Maven Central for zero-setup inheritance, and you can also scaffold customized projects via `npx bootfather my-ai-app` (or `npm create bootfather my-ai-app`).
 
 ## Documentation & Transparent Open-Core Ecosystem
 

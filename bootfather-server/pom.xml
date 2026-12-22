@@ -145,4 +145,22 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Publish bootfather-server as a clean standard JAR on Maven Central while keeping runnable ZIP fat JAR for normal builds -->
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.springframework.boot</groupId>
+                        <artifactId>spring-boot-maven-plugin</artifactId>
+                        <configuration>
+                            <skip>true</skip>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

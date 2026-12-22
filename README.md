@@ -64,7 +64,7 @@ BootFather 是由程序员鱼皮与上海鱼鸢网络技术有限公司团队原
 看清了定位差异之后，我们再来看 BootFather 的内部工程骨架。优秀的企业级底座不仅要功能完备，更要做到边界清晰、可长期演进，并且不能让团队背上沉重的技术包袱。BootFather 在设计时吸收了现代插件化架构与能力缝隙的思想，将整个系统清晰地划分为前端与 AI 编程套件层、核心领域底座层、唯一 AI 防腐适配与可逆插件层以及底层的双数据库与多模型生态层。
 
 <p align="center">
-  <img src="./docs/assets/illustrations/architecture-overview.jpg" width="100%" alt="BootFather 企业级 AI 分层架构全景图，展示 Vue 3.5 管理台、AI 编程套件、9 大核心领域模块、唯一 Spring AI 防腐层、5 大可逆插件以及双原生数据库与多模型生态" />
+  <img src="./docs/assets/illustrations/architecture-overview-zh.jpg" width="100%" alt="BootFather 企业级 AI 分层架构全景图，展示 Vue 3.5 管理台、AI 编程套件、9 大核心领域模块、唯一 Spring AI 防腐层、5 大可逆插件以及双原生数据库与多模型生态" />
 </p>
 
 在这套分层体系里，最核心的架构护栏是唯一的 AI 防腐层设计。上游 AI 框架的接口迭代速度非常快，如果让业务模块到处直接引入 Spring AI 或 Spring AI Alibaba 的类，未来每一次大版本升级都会演变成灾难性的全仓重构。因此 BootFather 在整个仓库里只允许 `bootfather-ai-adapter-springai` 这一个模块依赖上游 AI 框架，所有核心领域模块和业务插件都只面向纯净的领域接口编程，并且通过 ArchUnit 自动化测试在持续集成阶段强制阻断任何越界导入。
@@ -100,7 +100,7 @@ BootFather 是由程序员鱼皮与上海鱼鸢网络技术有限公司团队原
 BootFather 在底层建立了一条完整的五阶段 AI 安全治理流水线。每当一条用户请求进入系统，平台首先会校验当前登录用户的租户、部门和角色权限，接着由输入安全护栏拦截提示词注入攻击，并在请求离开企业服务器之前自动将手机号、身份证号、银行卡号和邮箱地址替换为脱敏占位符。如果请求挂载了企业知识库，检索引擎会在数据库查询层面先完成租户与部门边界过滤，确保无权限的文档切片绝对不会进入大模型上下文。随后请求会经过支持主备容灾的多模型网关发往 DeepSeek、通义千问、火山方舟或内网 Ollama，生成的内容在流式返回前端之前还会经过 DFA 合规词滑窗检测。整条链路的每一次调用、脱敏记录和 Token 费用都会完整保存在企业自己的本地数据库中，绝不向任何外部服务器静默上报数据。
 
 <p align="center">
-  <img src="./docs/assets/illustrations/ai-governance-pipeline.jpg" width="100%" alt="BootFather 企业级 AI 安全治理流水线示意图，展示请求鉴权、提示词注入与 PII 脱敏、权限感知 RAG、多模型容灾网关、输出合规检测以及本地不可篡改审计账本" />
+  <img src="./docs/assets/illustrations/ai-governance-pipeline-zh.jpg" width="100%" alt="BootFather 企业级 AI 安全治理流水线示意图，展示请求鉴权、提示词注入与 PII 脱敏、权限感知 RAG、多模型容灾网关、输出合规检测以及本地不可篡改审计账本" />
 </p>
 
 这套安全治理能力并不是停留在概念图里，而是全部落成了开箱即用的可视化工作台。下方六张截图均直接拍摄自 BootFather 的真实运行环境，你可以直观看到 AI 脱敏对话、权限感知企业知识库、AST 安全问数 ChatBI、多模型主备路由网关、受控 MCP 工具中枢以及 Agent Graph 断点工作流的实际交互效果。
@@ -200,7 +200,7 @@ public class OrderMcpTools {
 扎实的基础后台和低代码工具能够显著提升人工编写代码的效率，而在 AI 辅助编程已经成为主流研发方式的今天，一个开源脚手架好不好用，很大程度上还取决于 Cursor、Claude Code、Codex 或 Antigravity 这类智能编程代理能不能快速读懂仓库规则并且不破坏原有代码。BootFather 从第一行代码起就按照 AI-Coding-First 的工程治理思路来组织整个仓库，让人类工程师和 AI 助手协作起来同样顺手。
 
 <p align="center">
-  <img src="./docs/assets/illustrations/ai-coding-workflow.jpg" width="100%" alt="BootFather AI-Coding-First 开发者工作流示意图，展示上下文地图、可复用 Agent Skills、零分叉安全生成以及六道自动化防回归门禁" />
+  <img src="./docs/assets/illustrations/ai-coding-workflow-zh.jpg" width="100%" alt="BootFather AI-Coding-First 开发者工作流示意图，展示上下文地图、可复用 Agent Skills、零分叉安全生成以及六道自动化防回归门禁" />
 </p>
 
 当你使用任意 AI 编程工具打开本仓库时，根目录的 [AGENTS.md](./AGENTS.md)（同时通过软链接兼容 `CLAUDE.md`）与 [REPO_MAP.md](./REPO_MAP.md) 会立刻把全部十五个模块的依赖拓扑、五十张数据库表的迁移注册表、种子数据预留号段以及架构红线交代清楚，避免 AI 盲目扫描浪费上下文。仓库内置的 `ai-coding-kit` 目录还沉淀了现成的 `.cursorrules` 规范文件以及覆盖新增业务模块、暴露 MCP 工具和动态表单开发的三套标准化 Agent Skills。每次完成代码修改之后，开发者或 AI 助手只需运行根目录的 `./scripts/verify-all.sh`，六道自动化门禁便会依次完成净室扫描、AI 防腐边界检测、双数据库迁移脚本一致性校验、中英文词条编译检查、Checkstyle 代码规范、ArchUnit 架构红线以及前后端编译测试，把回归风险拦截在提交代码之前。
@@ -228,7 +228,7 @@ mvn -q install -DskipTests && mvn -pl bootfather-server spring-boot:run
 cd ui-admin && pnpm install && pnpm dev
 ```
 
-服务启动完成后，你可以在浏览器中打开 `http://localhost:5173` 进入企业管理控制台，也可以访问 `http://localhost:8080/scalar` 浏览基于 OpenAPI 3.1 生成的 173 条实时交互式接口文档，或者通过 `http://localhost:8080/actuator/health` 检查系统健康状态。如果你准备在本地运行全套双数据库集成测试、ArchUnit 架构红线与两百并发虚拟线程压力测试，只需启动全量容器并执行 `docker compose -f deploy/docker-compose.all.yml up -d && ./scripts/verify-all.sh`。此外，支持交互式选择数据库、多租户开关、品牌名称以及物理移除插件的官方脚手架命令 `create-bootfather` 也即将正式发布至 npm。
+服务启动完成后，你可以在浏览器中打开 `http://localhost:5173` 进入企业管理控制台，也可以访问 `http://localhost:8080/scalar` 浏览基于 OpenAPI 3.1 生成的 173 条实时交互式接口文档，或者通过 `http://localhost:8080/actuator/health` 检查系统健康状态。如果你准备在本地运行全套双数据库集成测试、ArchUnit 架构红线与两百并发虚拟线程压力测试，只需启动全量容器并执行 `docker compose -f deploy/docker-compose.all.yml up -d && ./scripts/verify-all.sh`。全部十五个 Java 模块（`com.bootfather:bootfather-parent:1.2.0`）也已正式发布至 Maven Central，基于底座做二次开发时无需手动安装到本地仓库即可直接自动拉取依赖；同时你可以直接使用官方脚手架命令 `npx bootfather my-ai-app`（等价于 `npm create bootfather my-ai-app`）交互式选择数据库、多租户开关、品牌名称以及可逆插件装配。
 
 系统首次启动时会自动为三个不同权限层级的演示账号生成带独立随机盐的国密 SM3 口令哈希，你可以分别用它们登录控制台，亲自验证动态菜单、五级行级数据隔离以及跨部门知识库权限拦截效果。
 
@@ -251,7 +251,7 @@ cd ui-admin && pnpm install && pnpm dev
 熟悉了免费开源的核心底座与文档体系之后，我们也希望把项目的开源与商业边界坦诚地告诉每一位开发者。本仓库对应的 `BootFather Core` 核心底座与十二篇基础技术文档始终采用 [MIT 协议](./LICENSE)永久免费商用，个人和企业都可以自由修改、闭源二次开发与私有化部署，全部直接开源依赖的许可证清单也已透明披露在 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 中。
 
 <p align="center">
-  <img src="./docs/assets/illustrations/open-core-ecosystem.jpg" width="100%" alt="BootFather Open-Core 模块化生态架构图，展示 MIT 开源核心底座、五个可开关可移除的扩展插件以及基于零分叉底座构建的行业项目模板" />
+  <img src="./docs/assets/illustrations/open-core-ecosystem-zh.jpg" width="100%" alt="BootFather Open-Core 模块化生态架构图，展示 MIT 开源核心底座、五个可开关可移除的扩展插件以及基于零分叉底座构建的行业项目模板" />
 </p>
 
 为了支撑开源底座长期高频迭代，团队在底座之上基于零分叉继承模式，按不同业务场景裁剪装配出了八套开箱即用的垂直行业商业与实战项目模板，并统一聚合在 [bootfather.com/templates](https://bootfather.com/templates?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-templates) 平台。所有付费模板均提供无加密完整源码、双数据库验证、专属生产运维手册以及配套的 AI 辅助二次开发提示词，企业客户还可以在 [bootfather.com/enterprise](https://bootfather.com/enterprise?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-enterprise) 与[正版授权核验中心](https://bootfather.com/pricing/verify?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-verify)获取正式商用授权与合规支持。
