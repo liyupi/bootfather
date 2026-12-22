@@ -1,0 +1,4 @@
+com.bootfather.core.framework.config.BootFatherFrameworkAutoConfiguration
+com.bootfather.core.framework.persistence.BootFatherPersistenceAutoConfiguration
+com.bootfather.core.framework.cache.BootFatherCacheLockAutoConfiguration
+com.bootfather.core.framework.openapi.BootFatherOpenApiConfiguration

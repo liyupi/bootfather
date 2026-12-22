@@ -1,0 +1,66 @@
+name: bootfather-all
+
+# Dual-database (MySQL 8 + PostgreSQL pgvector) + Redis 7 stack for local development and CI verification
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: bootfather-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${BF_DB_PASSWORD:-bootfather123}
+      MYSQL_DATABASE: ${BF_DB_NAME:-bootfather}
+      TZ: Asia/Shanghai
+    ports:
+      - "${BF_MYSQL_PORT:-13306}:3306"
+    volumes:
+      - bf_all_mysql_data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysqladmin ping -h localhost -uroot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: bootfather-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${BF_DB_NAME:-bootfather}
+      POSTGRES_USER: ${BF_PG_USER:-${BF_DB_USER:-bootfather}}
+      POSTGRES_PASSWORD: ${BF_DB_PASSWORD:-bootfather123}
+      TZ: Asia/Shanghai
+    ports:
+      - "${BF_PG_PORT:-15432}:5432"
+    volumes:
+      - bf_all_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${BF_PG_USER:-${BF_DB_USER:-bootfather}} -d ${BF_DB_NAME:-bootfather}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: bootfather-redis
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${BF_REDIS_PASSWORD:-bootfather123}
+    command: redis-server --requirepass ${BF_REDIS_PASSWORD:-bootfather123} --appendonly yes
+    ports:
+      - "${BF_REDIS_PORT:-16379}:6379"
+    volumes:
+      - bf_all_redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDISCLI_AUTH\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  bf_all_mysql_data:
+  bf_all_pg_data:
+  bf_all_redis_data:

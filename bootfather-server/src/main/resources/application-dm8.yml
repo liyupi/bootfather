@@ -1,0 +1,35 @@
+# ==============================================================================
+# BootFather Xinchuang Profile — 达梦数据库 DM8 (Dameng DM8)
+# ==============================================================================
+# 1. JDBC 驱动说明：
+#    达梦官方驱动 (com.dameng:DmJdbcDriver18 / DmJdbcDriver18.jar) 受商业许可条款限制，
+#    未在 MIT 开源发行包中直接打包。请在企业私有 Maven 仓库引入依赖或启动时通过
+#    -Dloader.path=/opt/drivers/dm8 挂载官方驱动 JAR：
+#      <dependency>
+#          <groupId>com.dameng</groupId>
+#          <artifactId>DmJdbcDriver18</artifactId>
+#          <version>8.1.3.140</version>
+#          <scope>runtime</scope>
+#      </dependency>
+#
+# 2. 初始化建表脚本：
+#    由于 Flyway 社区版未内置达梦 DM8 方言插件，请先使用达梦 disql / DM 管理工具执行：
+#      docs/sql/dm8/bootfather-dm8-init.sql
+#
+# 3. 架构自动适配：
+#    DatabaseDialectDetector 自动识别 jdbc:dm:// -> DatabaseVendor.DM8 -> MyBatis-Plus DbType.DM；
+#    权限感知 RAG 自动降级至 JSON 向量余弦相似度检索分支（无需 pgvector 扩展）。
+# ==============================================================================
+
+spring:
+  datasource:
+    driver-class-name: dm.jdbc.driver.DmDriver
+    url: jdbc:dm://${BF_DM8_HOST:127.0.0.1}:${BF_DM8_PORT:5236}/${BF_DM8_SCHEMA:BOOTFATHER}?schema=${BF_DM8_SCHEMA:BOOTFATHER}&zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8
+    username: ${BF_DM8_USER:SYSDBA}
+    password: ${BF_DM8_PASSWORD:CHANGE_ME_DM8_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-test-query: SELECT 1 FROM DUAL
+  flyway:
+    enabled: false

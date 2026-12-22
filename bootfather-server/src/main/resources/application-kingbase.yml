@@ -1,0 +1,35 @@
+# ==============================================================================
+# BootFather Xinchuang Profile — 人大金仓 KingbaseES V8 / V9
+# ==============================================================================
+# 1. JDBC 驱动说明：
+#    人大金仓官方驱动 (com.kingbase8:kingbase8 / kingbase8-x.x.x.jar) 受商业许可条款限制，
+#    未在 MIT 开源发行包中直接打包。请在企业私有 Maven 仓库引入依赖或启动时通过
+#    -Dloader.path=/opt/drivers/kingbase 挂载官方驱动 JAR：
+#      <dependency>
+#          <groupId>com.kingbase8</groupId>
+#          <artifactId>kingbase8</artifactId>
+#          <version>8.6.0</version>
+#          <scope>runtime</scope>
+#      </dependency>
+#
+# 2. 初始化建表脚本：
+#    人大金仓 PG 兼容模式下无需安装 pgvector 扩展，请先使用 ksql 工具执行：
+#      docs/sql/kingbase/bootfather-kingbase-init.sql
+#
+# 3. 架构自动适配：
+#    DatabaseDialectDetector 自动识别 jdbc:kingbase8:// -> DatabaseVendor.KINGBASE -> MyBatis-Plus DbType.KINGBASE_ES；
+#    权限感知 RAG 自动采用 TEXT embedding_json + 内存余弦相似度检索分支。
+# ==============================================================================
+
+spring:
+  datasource:
+    driver-class-name: com.kingbase8.Driver
+    url: jdbc:kingbase8://${BF_KINGBASE_HOST:127.0.0.1}:${BF_KINGBASE_PORT:54321}/${BF_DB_NAME:bootfather}?currentSchema=${BF_KINGBASE_SCHEMA:public}
+    username: ${BF_KINGBASE_USER:system}
+    password: ${BF_KINGBASE_PASSWORD:CHANGE_ME_KINGBASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-test-query: SELECT 1
+  flyway:
+    enabled: false

@@ -1,0 +1,30 @@
+# BootFather AI-Coding-First Rules (.cursorrules)
+# Always synchronized with repository root AGENTS.md & ArchitectureGuardTest (ArchUnit)
+
+## 1. Tech Stack & Runtime Baseline (Strictly Locked)
+- Backend: Java 21 LTS (virtual threads enabled), Spring Boot 4.2, Spring Framework 7.1, Jakarta EE 11 (`jakarta.*`), Jackson 3 (`tools.jackson.databind.*`).
+- ORM & Auth: MyBatis-Plus Boot 4 (`com.baomidou:mybatis-plus-spring-boot4-starter`), Sa-Token Boot 4 (`cn.dev33:sa-token-spring-boot4-starter`), Redisson 4.x, OpenAPI 3.1 (`springdoc-openapi` + Scalar).
+- Databases: MySQL 8.x AND PostgreSQL 17 (`pgvector`) dual-native first-class support. Every schema change MUST ship both `db/migration/mysql/V*.sql` and `db/migration/postgresql/V*.sql`.
+- Frontend: Vue 3.5+ (`<script setup lang="ts">` ONLY; NEVER Options API), Vite, Pinia, Element Plus, TailwindCSS v4, `vue-i18n` (`zh-CN` / `en-US`), `@lucide/vue`.
+
+## 2. Hard Architecture Redlines (Enforced by ArchUnit CI)
+1. AI Anti-Corruption Layer (ACL): ONLY `com.bootfather.ai.adapter.springai..` may import `org.springframework.ai..` or `com.alibaba.cloud.ai..`. All business modules MUST call `AiGatewayService`, `RagService`, or `McpService` from `bootfather-core-ai`.
+2. Strict Layering: `*Controller` classes in `..web..` MUST NEVER inject or depend on any `*Mapper` in `..mapper..`. Always go through `..service..`.
+3. Reversible Plugins: Optional modules (`bootfather-module-*`) MUST NOT cross-depend on peer optional modules. Communicate via core contracts/seams only.
+4. Jakarta EE 11 Purity: NEVER import `javax.servlet.*` or `javax.persistence.*`.
+5. 100% Clean-Room Originality: NEVER copy competitor source/SQL/naming. Use `bf_*` table prefixes, `ApiResponse<T>`, `PageQuery`, `PageResult<T>`, `StandardErrorCode`, `BootFatherException`, and `AuditableEntity`.
+
+## 3. Security & Zero Telemetry Rules
+- Zero Telemetry by Default: NEVER send metrics, workspace paths, or user prompts to any unconfigured external endpoint.
+- Default Authentication & RBAC: Every management REST endpoint MUST declare `@SaCheckPermission("<module>:<resource>:<action>")`.
+- Entity Audit Baseline: Business entities MUST extend `com.bootfather.core.framework.persistence.AuditableEntity` (provides Snowflake `id`, `tenantId`, `createdAt`, `createdBy`, `updatedAt`, `updatedBy`, `deleted`, `version`).
+- Sensitive Secrets: Store external API keys / credentials encrypted with `SmCryptoToolkit.sm4EncryptCbc(...)` and return masked previews only.
+
+## 4. Code Quality & Checkstyle Rules
+- Max line length: 140 chars. 4-space indentation, NO tabs.
+- NO wildcard imports (`import foo.*;`), NO unused imports, NO redundant modifiers.
+- High-value comments ONLY: document public SPI/contracts, WHY behind security/tenant/concurrency decisions, dialect caveats, and core domain field semantics. Never narrate obvious code lines.
+
+## 5. Verification Before Finishing Any Task
+- Run `mvn clean test` (must pass Checkstyle, unit tests, ArchUnit 5/5, and MySQL/PostgreSQL integration tests).
+- Run `cd ui-admin && pnpm typecheck && pnpm build` when frontend files are touched.

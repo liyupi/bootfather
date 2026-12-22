@@ -1,0 +1,52 @@
+# BootFather
+
+> BootFather is an open-source, AI-native enterprise rapid development framework and application platform (Java Edition) built with Java 21 LTS, Spring Boot 4.2, Spring AI 2.1, Spring AI Alibaba 2.1, MyBatis-Plus, Sa-Token, Redisson, and Vue 3.5 + TypeScript + Element Plus + TailwindCSS v4. Licensed permanently under MIT for free commercial use, 100% clean-room original, and zero silent telemetry by default.
+
+BootFather combines production-grade enterprise backend foundations (RBAC with 5-level row-level data scopes, toggleable multi-tenancy, SM2/SM3/SM4 cryptography, dual native MySQL 8 & PostgreSQL 17 pgvector support, Dameng DM8 / KingbaseES enterprise SQL, S3/OSS/COS/MinIO file storage, FastExcel import/export, distributed scheduled jobs) with a governed AI platform (multi-model failover gateway for DeepSeek, Aliyun DashScope, Volcengine, Zhipu GLM, Kimi, and Ollama; outbound PII redaction; prompt-injection blocking; department Token quotas; immutable AI event logs; permission-aware RAG knowledge base; authenticated JSON-RPC 2.0 MCP Server with step-limit circuit breakers; Spring AI Alibaba Graph workflows with durable checkpoints; AI dynamic forms; 9-file full-stack code generator; and 5 reversible business plugins).
+
+- Official Website: https://bootfather.com
+- Live Demo: https://demo.bootfather.com
+- Template Marketplace: https://bootfather.com/templates
+- License: MIT (100% free for commercial use, zero paywalled base documentation)
+- Default Telemetry: Disabled (`bootfather.telemetry.enabled=false`)
+- Key Capabilities: Open-source Java AI framework, Spring Boot 4 enterprise scaffold, Spring AI multi-model gateway, permission-aware RAG knowledge base, authenticated Java MCP Server, AI Agent durable workflow, Vue 3.5 TypeScript admin console, Cursor / Claude Code AI-Coding-Kit.
+
+## Official User Documentation (`/docs/guide`)
+
+- [Official User Guide Overview](https://bootfather.com/docs/guide/index) (`docs/guide/00-index.md`): Full platform map, target users, comparison with traditional scaffolds and standalone AI tools, MySQL 8 vs PostgreSQL 17 pgvector selection, and core configuration switches.
+- [5-Minute Quick Start](https://bootfather.com/docs/guide/quick-start) (`docs/guide/01-quick-start.md`): Prerequisites (JDK 21, Maven 3.9+, Docker, Node 20+, pnpm 9+), non-conflicting Docker Compose ports (13306/15432/16379), MySQL 8 & PostgreSQL 17 pgvector startup commands, and verification URLs.
+- [First Login & 10-Minute Feature Tour](https://bootfather.com/docs/guide/first-tour) (`docs/guide/02-first-tour.md`): Built-in demo accounts (`admin`, `eng_lead`, `fin_staff`) demonstrating dynamic menus, button permission hiding, row-level data isolation, dark mode, bilingual zh-CN/en-US UI, and zero-key offline AI demos.
+- [RBAC Permissions & Security Baseline](https://bootfather.com/docs/guide/iam-and-security) (`docs/guide/03-iam-and-security.md`): Department trees, roles with 5 row-level scopes (`ALL`, `DEPT_AND_CHILDREN`, `CUSTOM`, `DEPT_ONLY`, `SELF_ONLY`), Sa-Token session kick-out, audit logs, brute-force lockout, SM3/SM4 encryption, and Origin allowlist hardening.
+- [Toggleable Multi-Tenancy & Core Infrastructure](https://bootfather.com/docs/guide/tenant-and-infra) (`docs/guide/04-tenant-and-infra.md`): One-line switch between single-tenant and SaaS multi-tenant (`bootfather.tenant.enabled`), `X-Tenant-Id` spoofing protection, data dictionaries, FastExcel system parameters, S3/OSS/COS/MinIO storage with automatic cloud region & virtual-hosted-style detection, announcements, and scheduled jobs.
+- [LLM Gateway, Multi-Model Failover & AI Governance](https://bootfather.com/docs/guide/ai-chat-and-models) (`docs/guide/05-ai-chat-and-models.md`): Zero-restart configuration for DeepSeek, Aliyun DashScope, Volcengine, Zhipu GLM, Kimi, and Ollama; priority routing and automatic failover; outbound PII redaction; prompt-injection blocking (`AI0100`); department Token quotas (`AI0101`); and immutable audit logs.
+- [Permission-Aware Enterprise RAG Knowledge Base](https://bootfather.com/docs/guide/rag-knowledge-base) (`docs/guide/06-rag-knowledge-base.md`): Four visibility scopes (`PUBLIC`, `DEPARTMENT`, `ROLE_RESTRICTED`, `PRIVATE`), PDF/Markdown/text ingestion, grounded Q&A with numbered citations, vector search debugger, and dual MySQL `JDBC_COSINE` vs PostgreSQL `PGVECTOR_NATIVE` engines.
+- [Controlled MCP Server & Durable Agent Workflows](https://bootfather.com/docs/guide/mcp-and-agent-workflow) (`docs/guide/07-mcp-and-agent-workflow.md`): Authenticated JSON-RPC 2.0 MCP Server (`/api/v1/mcp/rpc`), per-tool RBAC, external MCP Server proxy, `maxSteps` loop circuit breaker (`AI0201`), and Spring AI Alibaba Graph workflows with persistent Checkpoint pause & human approval resume.
+- [Dynamic Forms, 9-File Code Generator & AI Coding Kit](https://bootfather.com/docs/guide/lowcode-and-codegen) (`docs/guide/08-lowcode-and-codegen.md`): AI natural-language JSON Schema dynamic form engine, dual-DB introspection and 9-file full-stack ZIP generator, plus `ai-coding-kit/` rules and skills for Cursor, Claude Code, Antigravity, Codex, and TRAE.
+- [5 Reversible Business Plugins](https://bootfather.com/docs/guide/plugins-guide) (`docs/guide/09-plugins-guide.md`): One-line toggle or physical Maven removal for External AI Bridge (Dify / RAGFlow / Bailian), JSqlParser AST Safe ChatBI (`AI0301`), Unified Payment Center (WeChat Pay / Alipay / Stripe), Enterprise Social SSO & Bots (WeCom / DingTalk / Feishu / WeChat), and Lightweight Approval / HITL Workflow.
+- [Production Deployment, Nginx SSE & Enterprise Databases](https://bootfather.com/docs/guide/production-deploy) (`docs/guide/10-production-deploy.md`): Executable JAR packaging, Vue 3 production build, Nginx reverse proxy with `proxy_buffering off` for SSE streaming, pre-launch security checklist, and Dameng DM8 & KingbaseES deployment scripts.
+- [FAQ, Error Codes & White-Label Rebranding](https://bootfather.com/docs/guide/faq) (`docs/guide/11-faq.md`): Docker mirror setup, port conflict resolution, complete platform error code table (`A/B/T/AI/S`), LLM troubleshooting checklist, and 5-minute centralized white-label brand replacement.
+
+## Architecture, Developer Cookbook & AI Agent Handoff
+
+- [Repository Overview (Chinese)](./README.md): Full project introduction, architecture diagram, 15-module matrix, and 8 commercial template matrix.
+- [Repository Overview (English)](./README_EN.md): English overview for global developers and search engines.
+- [Architecture Specification](./docs/architecture.md): Clean-room design, AI Anti-Corruption Layer (ACL) enforced by ArchUnit, Capability Seams, and dual-DB architecture.
+- [Repository Map for AI Agents](./REPO_MAP.md): Module graph, 50 `bf_*` tables, Flyway `V15+` rules, seed ID ranges, and anti-regression guardrails.
+- [Add a Business Module Cookbook](./docs/cookbook/add-new-module.md): Step-by-step developer guide for extending BootFather cleanly.
+- [Expose a Custom MCP Tool Cookbook](./docs/cookbook/add-mcp-tool.md): 10-line guide to registering a permission-checked MCP tool.
+- [Build Industry Templates Cookbook](./docs/cookbook/build-industry-template.md): Zero-fork selective module assembly guide (Multi-Tenant Flagship, Zero-AI FinTech Core, Single-Tenant Starter).
+- [AI Coding Kit](./ai-coding-kit/README.md): Ready-to-use `.cursorrules`, agent skills, and engineering prompts.
+- [Third-Party Notices](./THIRD_PARTY_NOTICES.md): Complete open-source license inventory.
+
+## Official Commercial Templates (8 Production-Verified Unencrypted Repositories)
+
+All 8 vertical templates extend `BootFather Core` with zero core forks, selective plugin pruning, dual MySQL 8 & PostgreSQL 17 (`pgvector`) Flyway migrations (`V100+`), ArchUnit architecture guards, responsive Vue 3.5 light/dark/bilingual UIs, production Docker/Nginx deployment kits, and 100% unencrypted full source code:
+
+- [Template #1: Enterprise AI Customer Service & Permission-Aware RAG Ticketing](https://bootfather.com/templates/ai-customer-service-rag) (Multi-tenant flagship + `workflow`): Agent workbench, embeddable widget, PII redaction, SLA ticketing, HITL refund approval.
+- [Template #2: Full-Stack AI SaaS Subscription Billing & Multi-Tenant Monetization](https://bootfather.com/templates/ai-saas-billing-multitenant) (Multi-tenant flagship + `pay`): Workspaces, subscription plans, credit wallet ledger, AI Studio metering, coupons, WeChat/Alipay/Stripe idempotent checkout.
+- [Template #3: Safe Enterprise ChatBI & Executive Analytics Cockpit](https://bootfather.com/templates/chatbi-executive-cockpit) (Multi-tenant flagship + `chatbi`): NL-to-SQL with JSqlParser AST `AI0301` blocking, semantic metric glossary, ECharts pinned dashboard cards, FastExcel export.
+- [Template #4: Enterprise Knowledge Hub & Compliance Approval Workflow](https://bootfather.com/templates/enterprise-knowledge-approval) (Multi-tenant flagship + `workflow` + `social-sso`): 4-tier RBAC policy hub, AI compliance pre-audit, durable Agent Checkpoint pause/resume, SoD guards, SM3 tamper-evident seal.
+- [Template #5: Multi-Channel WeChat/Alipay/Stripe Payment & Reconciliation Hub](https://bootfather.com/templates/unified-payment-reconciliation) (**Zero-AI lean fintech core** + `pay`, zero Spring AI dependency): Unified cashier, SM4 merchant secret custody, HMAC webhook anti-replay, T+1 auto-reconciliation, SoD refund review.
+- [Template #6: AI Smart Document Q&A & Markdown Notes Assistant](https://bootfather.com/templates/ai-doc-qa-notes-starter) (Single-tenant starter, hot-toggleable multi-tenancy): Split Markdown editor with live RAG indexing, cited Q&A with PII redaction, outline extractor, 5-question interactive quiz center.
+- [Template #7: AI Dynamic Form & Smart Ticket Starter](https://bootfather.com/templates/ai-dynamic-form-ticket-starter) (Single-tenant starter + `core-codegen`): Natural-language JSON Schema form builder, login-free public portal (`/f/:formCode`), AI ticket triage, 9-file code generator.
+- [Template #8: Campus Research RAG & Socratic AI Tutor](https://bootfather.com/templates/campus-research-rag-assistant) (Single-tenant starter + lab-level RBAC): SQL-level department/lab isolation, dual Socratic/Deep-Read AI tutor with clickable citations, course difficulty heatmap, multi-paper comparison matrix.

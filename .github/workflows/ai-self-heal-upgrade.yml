@@ -1,0 +1,137 @@
+name: AI Self-Healing Adapter Upgrade Guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, labeled, reopened]
+
+concurrency:
+  group: ai-self-heal-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  adapter-upgrade-guard:
+    name: Verify & Prepare Isolated Repair Context for bootfather-ai-adapter-springai
+    if: contains(github.event.pull_request.labels.*.name, 'ai-adapter-upgrade')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Build & Test Isolated Spring AI Adapter Module
+        id: adapter_build
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mvn -B -pl bootfather-ai-adapter-springai -am test-compile test 2>&1 | tee adapter-build.log
+
+      - name: Verify ArchUnit Boundary Still Holds (if adapter compiled)
+        if: steps.adapter_build.outcome == 'success'
+        run: mvn -B -pl bootfather-server -am -Dtest=ArchitectureGuardTest test
+
+      - name: Collect Failure Diagnostics & Scoped AI Repair Context
+        if: steps.adapter_build.outcome != 'success'
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set -euo pipefail
+          mkdir -p .ai-heal
+
+          git diff "origin/${BASE_REF}...HEAD" -- pom.xml bootfather-ai-adapter-springai/pom.xml > .ai-heal/pom-diff.patch || true
+          tail -n 200 adapter-build.log > .ai-heal/adapter-error-tail.log
+
+          # Extract changed Spring AI / Spring AI Alibaba target versions from pom.xml diff
+          SPRING_AI_VER=$(grep -E '<spring-ai\.version>' pom.xml | sed -E 's/.*<spring-ai\.version>([^<]+)<\/spring-ai\.version>.*/\1/' | tr -d '[:space:]' || true)
+          SAA_VER=$(grep -E '<spring-ai-alibaba\.version>' pom.xml | sed -E 's/.*<spring-ai-alibaba\.version>([^<]+)<\/spring-ai-alibaba\.version>.*/\1/' | tr -d '[:space:]' || true)
+
+          cat > .ai-heal/ai-repair-context.md <<EOF
+          # BootFather AI Adapter Self-Healing Repair Brief
+
+          - **PR**: #${PR_NUMBER} — ${PR_TITLE}
+          - **Target Spring AI Version**: \`${SPRING_AI_VER}\`
+          - **Target Spring AI Alibaba Version**: \`${SAA_VER}\`
+          - **Upstream Release Notes**:
+            - Spring AI: https://github.com/spring-projects/spring-ai/releases/tag/v${SPRING_AI_VER}
+            - Spring AI Alibaba: https://github.com/alibaba/spring-ai-alibaba/releases/tag/${SAA_VER}
+
+          ## Hard Architecture Constraints (Enforced by ArchitectureGuardTest)
+          1. **Allowed Edit Scope**: ONLY files under \`bootfather-ai-adapter-springai/**\` may be modified.
+          2. **Forbidden Edit Scope**: Do NOT modify \`bootfather-core-ai/**\`, \`bootfather-core-*/**\`, or \`bootfather-module-*/**\`.
+          3. **Verification Gate**: After repair, BOTH of the following MUST exit 0:
+             - \`mvn -B -pl bootfather-ai-adapter-springai -am test\`
+             - \`mvn -B -pl bootfather-server -am -Dtest=ArchitectureGuardTest test\`
+
+          ## Dependency Version Diff (\`pom.xml\`)
+          \`\`\`diff
+          $(cat .ai-heal/pom-diff.patch)
+          \`\`\`
+
+          ## Compiler / Test Failure Tail (\`adapter-build.log\`)
+          \`\`\`text
+          $(cat .ai-heal/adapter-error-tail.log)
+          \`\`\`
+          EOF
+
+          cp adapter-build.log .ai-heal/adapter-build.log
+
+      - name: Upload Scoped AI Repair Context Artifact
+        if: steps.adapter_build.outcome != 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-adapter-repair-context-pr-${{ github.event.pull_request.number }}
+          path: .ai-heal/
+          retention-days: 14
+
+      - name: Post Diagnostic Summary Comment on PR
+        if: steps.adapter_build.outcome != 'success'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const summary = fs.readFileSync('.ai-heal/ai-repair-context.md', 'utf8');
+            const body = [
+              '### BootFather AI Adapter Upgrade Guard — Breaking Change Isolated',
+              '',
+              'Upstream Spring AI / Spring AI Alibaba upgrade broke **`bootfather-ai-adapter-springai`** compilation or contract tests.',
+              'Thanks to BootFather\'s **AI Anti-Corruption Layer (ACL)**, all core and business modules remain unaffected.',
+              '',
+              '- Full scoped repair package uploaded as workflow artifact: `ai-adapter-repair-context-pr-' + context.issue.number + '`',
+              '- Repair agents MUST confine edits strictly to `bootfather-ai-adapter-springai/**` and pass `ArchitectureGuardTest`.',
+              '',
+              '<details><summary>View Scoped Repair Brief</summary>',
+              '',
+              summary.slice(0, 60000),
+              '',
+              '</details>'
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });
+
+      - name: Fail Job to Block Broken Adapter Merge
+        if: steps.adapter_build.outcome != 'success'
+        run: |
+          echo "bootfather-ai-adapter-springai failed to compile/test against upgraded upstream AI dependencies."
+          exit 1

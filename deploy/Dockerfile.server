@@ -1,0 +1,70 @@
+# syntax=docker/dockerfile:1.7
+# BootFather Server Production Image (JDK 21 LTS + Virtual Threads + Spring Boot ZIP PropertiesLauncher)
+
+FROM maven:3.9.9-eclipse-temurin-21 AS builder
+WORKDIR /workspace
+
+# Copy reactor POMs first to leverage Docker layer caching for Maven dependencies
+COPY pom.xml ./
+COPY config ./config
+COPY bootfather-core-framework/pom.xml bootfather-core-framework/
+COPY bootfather-core-auth/pom.xml bootfather-core-auth/
+COPY bootfather-core-tenant/pom.xml bootfather-core-tenant/
+COPY bootfather-core-system/pom.xml bootfather-core-system/
+COPY bootfather-core-infra/pom.xml bootfather-core-infra/
+COPY bootfather-core-ai/pom.xml bootfather-core-ai/
+COPY bootfather-ai-adapter-springai/pom.xml bootfather-ai-adapter-springai/
+COPY bootfather-core-codegen/pom.xml bootfather-core-codegen/
+COPY bootfather-module-ai-bridge/pom.xml bootfather-module-ai-bridge/
+COPY bootfather-module-pay/pom.xml bootfather-module-pay/
+COPY bootfather-module-social-sso/pom.xml bootfather-module-social-sso/
+COPY bootfather-module-chatbi/pom.xml bootfather-module-chatbi/
+COPY bootfather-module-workflow/pom.xml bootfather-module-workflow/
+COPY bootfather-server/pom.xml bootfather-server/
+
+RUN mvn -B -q dependency:go-offline || true
+
+# Copy source code and package executable Spring Boot ZIP launcher artifact
+COPY bootfather-core-framework bootfather-core-framework
+COPY bootfather-core-auth bootfather-core-auth
+COPY bootfather-core-tenant bootfather-core-tenant
+COPY bootfather-core-system bootfather-core-system
+COPY bootfather-core-infra bootfather-core-infra
+COPY bootfather-core-ai bootfather-core-ai
+COPY bootfather-ai-adapter-springai bootfather-ai-adapter-springai
+COPY bootfather-core-codegen bootfather-core-codegen
+COPY bootfather-module-ai-bridge bootfather-module-ai-bridge
+COPY bootfather-module-pay bootfather-module-pay
+COPY bootfather-module-social-sso bootfather-module-social-sso
+COPY bootfather-module-chatbi bootfather-module-chatbi
+COPY bootfather-module-workflow bootfather-module-workflow
+COPY bootfather-server bootfather-server
+
+RUN mvn -B -pl bootfather-server -am package -DskipTests -Dcheckstyle.skip=true
+
+FROM eclipse-temurin:21-jre-alpine AS runtime
+LABEL org.opencontainers.image.title="BootFather Server" \
+      org.opencontainers.image.description="BootFather AI-Native Enterprise Java 21 Scaffold Server"
+
+RUN apk add --no-cache curl tzdata \
+    && addgroup -S bootfather \
+    && adduser -S -G bootfather bootfather \
+    && mkdir -p /app/data/uploads /opt/drivers \
+    && chown -R bootfather:bootfather /app /opt/drivers
+
+WORKDIR /app
+COPY --from=builder --chown=bootfather:bootfather /workspace/bootfather-server/target/bootfather-server-*.jar /app/bootfather-server.jar
+
+ENV TZ=Asia/Shanghai \
+    SERVER_PORT=8080 \
+    BF_STORAGE_LOCAL_DIR=/app/data/uploads \
+    LOADER_PATH=/opt/drivers \
+    JAVA_OPTS="-XX:MaxRAMPercentage=75.0 -XX:+UseZGC -XX:+ZGenerational -Djava.security.egd=file:/dev/./urandom -Dspring.threads.virtual.enabled=true"
+
+USER bootfather
+EXPOSE 8080
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=45s --retries=5 \
+  CMD curl -fsS http://127.0.0.1:${SERVER_PORT}/actuator/health || exit 1
+
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -Dloader.path=${LOADER_PATH} -jar /app/bootfather-server.jar"]

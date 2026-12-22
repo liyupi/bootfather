@@ -1,0 +1,35 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+.flattened-pom.xml
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+ui-admin/.env.local
+ui-admin/.env.*.local
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local runtime & secrets (never commit API keys or local uploads)
+.env
+.env.*
+!.env.example
+data/
+uploads/
+logs/
+*.h2.db
+*.trace.db

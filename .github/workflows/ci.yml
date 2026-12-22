@@ -1,0 +1,178 @@
+name: BootFather CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: bootfather-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend-dual-db:
+    name: Backend (JDK 21 + MySQL 8 + PG17 pgvector + Redis 7)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: bootfather123
+          MYSQL_DATABASE: bootfather
+        ports:
+          - 13306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pbootfather123"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: bootfather
+          POSTGRES_PASSWORD: bootfather123
+          POSTGRES_DB: bootfather
+        ports:
+          - 15432:5432
+        options: >-
+          --health-cmd="pg_isready -U bootfather -d bootfather"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 16379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Clean-Room, ACL & Zero-Telemetry Static Gate
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "==> 1. Verifying 100% Clean-Room naming (forbid competitor signature identifiers)..."
+          if grep -rniE '\b(AjaxResult|TableDataInfo|LoginBody|RuoYiConfig|RuoyiApplication|RuoYi|Jeecg|JeecgBoot|yudao|sys_oper_log|sys_logininfor|gen_table|Vben)\b' \
+              bootfather-*/src/main ui-admin/src docs/sql; then
+            echo "ERROR: Forbidden competitor signature identifier detected!"
+            exit 1
+          fi
+
+          echo "==> 2. Verifying Zero Telemetry by Default..."
+          python3 -c '
+          import re, pathlib, sys
+          for yml in pathlib.Path("bootfather-server/src/main/resources").glob("application*.yml"):
+              txt = yml.read_text(encoding="utf-8")
+              if re.search(r"telemetry:\s*\n\s*enabled:\s*true", txt):
+                  print(f"ERROR: Silent telemetry enabled in {yml}!")
+                  sys.exit(1)
+          app_yml = pathlib.Path("bootfather-server/src/main/resources/application.yml").read_text(encoding="utf-8")
+          if not re.search(r"telemetry:\s*\n\s*enabled:\s*false", app_yml):
+              print("ERROR: bootfather.telemetry.enabled=false missing from application.yml!")
+              sys.exit(1)
+          '
+
+          echo "==> 3. Verifying AI Anti-Corruption Layer boundary..."
+          NON_ADAPTER_AI_IMPORTS=$(grep -rnE 'import[[:space:]]+(org\.springframework\.ai\.|com\.alibaba\.cloud\.ai\.)' \
+              bootfather-*/src/main | grep -v '^bootfather-ai-adapter-springai/' || true)
+          if [ -n "${NON_ADAPTER_AI_IMPORTS}" ]; then
+            echo "ERROR: Spring AI / Spring AI Alibaba import detected outside bootfather-ai-adapter-springai:"
+            echo "${NON_ADAPTER_AI_IMPORTS}"
+            exit 1
+          fi
+
+          echo "==> 4. Verifying Jakarta EE 11 purity (no javax.servlet / javax.persistence)..."
+          if grep -rnE 'import[[:space:]]+javax\.(servlet|persistence)\.' bootfather-*/src/main; then
+            echo "ERROR: Legacy javax.servlet/javax.persistence import detected!"
+            exit 1
+          fi
+
+          echo "All static clean-room, zero-telemetry, ACL, and Jakarta EE 11 checks PASSED."
+
+      - name: Run Maven Checkstyle, Unit, ArchUnit, Dual-DB & Virtual Thread Stress Tests
+        env:
+          BF_MYSQL_HOST: 127.0.0.1
+          BF_MYSQL_PORT: "13306"
+          BF_MYSQL_USER: root
+          BF_PG_HOST: 127.0.0.1
+          BF_PG_PORT: "15432"
+          BF_PG_USER: bootfather
+          BF_DB_NAME: bootfather
+          BF_DB_PASSWORD: bootfather123
+          BF_REDIS_HOST: 127.0.0.1
+          BF_REDIS_PORT: "16379"
+          BF_REDIS_PASSWORD: ""
+        run: mvn -B clean test -Dbootfather.redis.password=
+
+  backend-reversible-core:
+    name: Backend Reversible Core (8 Core Modules Only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Compile Core 8 Modules Without Optional Plugins
+        run: >-
+          mvn -B -pl
+          bootfather-core-framework,bootfather-core-auth,bootfather-core-tenant,bootfather-core-system,bootfather-core-infra,bootfather-core-ai,bootfather-ai-adapter-springai,bootfather-core-codegen
+          test-compile
+
+  frontend-build:
+    name: Frontend Admin Console (Node 22 + pnpm)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: ui-admin/pnpm-lock.yaml
+
+      - name: Install, Typecheck & Production Build
+        working-directory: ui-admin
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm typecheck
+          pnpm build

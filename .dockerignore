@@ -1,0 +1,20 @@
+# Version control & IDE metadata
+.git
+.gitignore
+.idea
+.vscode
+.DS_Store
+
+# Local secrets & runtime data
+.env
+.env.*
+!.env.example
+deploy/.env
+data/
+*.log
+
+# Build outputs & dependency caches (rebuilt cleanly inside multi-stage Dockerfiles)
+**/target
+**/node_modules
+ui-admin/dist
+ui-admin/.vite

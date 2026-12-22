@@ -1,0 +1,13 @@
+# BootFather Production Profile Hardening (`SPRING_PROFILES_ACTIVE=mysql,prod` or `pg,prod`)
+# Disables public OpenAPI / Swagger UI / Scalar documentation endpoints in production unless explicitly opted in.
+
+springdoc:
+  api-docs:
+    enabled: ${BF_OPENAPI_ENABLED:false}
+  swagger-ui:
+    enabled: ${BF_OPENAPI_ENABLED:false}
+  scalar:
+    enabled: ${BF_OPENAPI_ENABLED:false}
+
+scalar:
+  enabled: ${BF_OPENAPI_ENABLED:false}

@@ -1,0 +1,127 @@
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: native
+
+spring:
+  application:
+    name: bootfather-server
+  profiles:
+    default: mysql
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 50MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+    version: OPENAPI_3_1
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+  scalar:
+    enabled: true
+    path: /scalar
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 86400
+  is-concurrent: true
+  is-share: false
+  is-log: false
+
+bootfather:
+  brand:
+    name: ${BF_BRAND_NAME:BootFather}
+    subtitle: ${BF_BRAND_SUBTITLE:AI 应用开发底座与模板平台}
+    homepage: ${BF_BRAND_HOMEPAGE:https://bootfather.com}
+    spec-version: 1.2.0
+  telemetry:
+    enabled: false
+  security:
+    trust-forward-headers: ${BF_TRUST_FORWARD_HEADERS:false}
+    outbound:
+      allow-private-network: ${BF_OUTBOUND_ALLOW_PRIVATE:false}
+  redis:
+    enabled: ${BF_REDIS_ENABLED:true}
+    address: redis://${BF_REDIS_HOST:127.0.0.1}:${BF_REDIS_PORT:16379}
+    password: ${BF_REDIS_PASSWORD:bootfather123}
+    database: 0
+    key-prefix: bf
+  tenant:
+    enabled: ${BF_TENANT_ENABLED:true}
+    header-name: X-Tenant-Id
+    default-tenant-id: 0
+  storage:
+    provider: ${BF_STORAGE_PROVIDER:local}
+    local-dir: ${BF_STORAGE_LOCAL_DIR:./data/uploads}
+  plugins:
+    ai-bridge:
+      enabled: ${BF_PLUGIN_AI_BRIDGE_ENABLED:true}
+      default-timeout-seconds: 30
+    pay:
+      enabled: ${BF_PLUGIN_PAY_ENABLED:true}
+      wechat-webhook-secret: ${BF_PAY_WECHAT_WEBHOOK_SECRET:bf-wechat-dev-webhook-secret}
+      wechat-app-id: ${BF_PAY_WECHAT_APP_ID:}
+      wechat-mch-id: ${BF_PAY_WECHAT_MCH_ID:}
+      wechat-cert-serial-no: ${BF_PAY_WECHAT_CERT_SERIAL_NO:}
+      wechat-private-key: ${BF_PAY_WECHAT_PRIVATE_KEY:}
+      wechat-api-v3-key: ${BF_PAY_WECHAT_API_V3_KEY:}
+      wechat-public-key-id: ${BF_PAY_WECHAT_PUBLIC_KEY_ID:}
+      wechat-public-key: ${BF_PAY_WECHAT_PUBLIC_KEY:}
+      wechat-notify-url: ${BF_PAY_WECHAT_NOTIFY_URL:https://bootfather.com/api/v1/pay/webhooks/wechat}
+      wechat-api-base-url: ${BF_PAY_WECHAT_API_BASE_URL:https://api.mch.weixin.qq.com}
+      wechat-order-expire-minutes: ${BF_PAY_WECHAT_ORDER_EXPIRE_MINUTES:15}
+      alipay-webhook-secret: ${BF_PAY_ALIPAY_WEBHOOK_SECRET:bf-alipay-dev-webhook-secret}
+      stripe-webhook-secret: ${BF_PAY_STRIPE_WEBHOOK_SECRET:bf-stripe-dev-webhook-secret}
+      alipay-app-id: ${BF_PAY_ALIPAY_APP_ID:}
+      alipay-private-key: ${BF_PAY_ALIPAY_PRIVATE_KEY:}
+      alipay-public-key: ${BF_PAY_ALIPAY_PUBLIC_KEY:}
+      alipay-gateway-url: ${BF_PAY_ALIPAY_GATEWAY_URL:https://openapi.alipay.com/gateway.do}
+      alipay-notify-url: ${BF_PAY_ALIPAY_NOTIFY_URL:}
+      stripe-api-key: ${BF_PAY_STRIPE_API_KEY:}
+      stripe-api-base-url: ${BF_PAY_STRIPE_API_BASE_URL:https://api.stripe.com}
+      stripe-success-url: ${BF_PAY_STRIPE_SUCCESS_URL:https://bootfather.com/pay/success?session_id={CHECKOUT_SESSION_ID}}
+      stripe-cancel-url: ${BF_PAY_STRIPE_CANCEL_URL:https://bootfather.com/pay/cancel}
+    social-sso:
+      enabled: ${BF_PLUGIN_SOCIAL_SSO_ENABLED:true}
+      allow-simulation: ${BF_SOCIAL_ALLOW_SIMULATION:false}
+      wechat-mp-app-id: ${BF_SOCIAL_WECHAT_APP_ID:wx_bootfather_demo}
+      wechat-mp-app-secret: ${BF_SOCIAL_WECHAT_APP_SECRET:}
+      wecom-corp-id: ${BF_SOCIAL_WECOM_CORP_ID:ww_bootfather_demo}
+      wecom-agent-id: ${BF_SOCIAL_WECOM_AGENT_ID:1000001}
+      wecom-agent-secret: ${BF_SOCIAL_WECOM_AGENT_SECRET:}
+      dingtalk-client-id: ${BF_SOCIAL_DINGTALK_CLIENT_ID:ding_bootfather_demo}
+      dingtalk-client-secret: ${BF_SOCIAL_DINGTALK_CLIENT_SECRET:}
+      feishu-app-id: ${BF_SOCIAL_FEISHU_APP_ID:cli_bootfather_demo}
+      feishu-app-secret: ${BF_SOCIAL_FEISHU_APP_SECRET:}
+      default-redirect-uri: ${BF_SOCIAL_REDIRECT_URI:https://bootfather.com/auth/social/callback}
+      bot-timeout-seconds: 10
+    chatbi:
+      enabled: ${BF_PLUGIN_CHATBI_ENABLED:true}
+    workflow:
+      enabled: ${BF_PLUGIN_WORKFLOW_ENABLED:true}

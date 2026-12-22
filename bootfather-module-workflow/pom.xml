@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.bootfather</groupId>
+        <artifactId>bootfather-parent</artifactId>
+        <version>1.2.0</version>
+    </parent>
+
+    <artifactId>bootfather-module-workflow</artifactId>
+    <name>BootFather Plugin - Approval Workflow</name>
+    <description>Pluggable lightweight approval workflow engine (OR_SIGN/AND_SIGN/transfer/return) with Human-in-the-Loop MCP high-risk tool approval bridge.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.bootfather</groupId>
+            <artifactId>bootfather-core-framework</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.bootfather</groupId>
+            <artifactId>bootfather-core-auth</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.bootfather</groupId>
+            <artifactId>bootfather-core-tenant</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.bootfather</groupId>
+            <artifactId>bootfather-core-ai</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

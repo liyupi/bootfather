@@ -1,0 +1,96 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Asia/Shanghai",
+  "schedule": [
+    "before 7am on Monday"
+  ],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "labels": [
+    "dependencies"
+  ],
+  "packageRules": [
+    {
+      "description": "Auto-merge Patch updates for verified core backend & frontend stack once all CI gates pass",
+      "matchPackagePatterns": [
+        "^org\\.springframework\\.boot:",
+        "^org\\.springframework\\.ai:",
+        "^com\\.alibaba\\.cloud\\.ai:",
+        "^com\\.baomidou:mybatis-plus",
+        "^cn\\.dev33:sa-token",
+        "^org\\.redisson:",
+        "^vue$",
+        "^vue-router$",
+        "^vue-i18n$",
+        "^pinia$",
+        "^element-plus$",
+        "^@element-plus/",
+        "^vite$",
+        "^tailwindcss$",
+        "^@tailwindcss/"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
+      "addLabels": [
+        "auto-merge-patch"
+      ]
+    },
+    {
+      "description": "Group Spring AI & Spring AI Alibaba Minor/Major updates and trigger isolated AI Adapter Self-Healing workflow",
+      "matchPackagePatterns": [
+        "^org\\.springframework\\.ai:",
+        "^com\\.alibaba\\.cloud\\.ai:"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "major"
+      ],
+      "groupName": "Spring AI & Spring AI Alibaba",
+      "automerge": false,
+      "addLabels": [
+        "ai-adapter-upgrade",
+        "manual-review"
+      ]
+    },
+    {
+      "description": "Group Spring Boot, MyBatis-Plus, Sa-Token, and Redisson Minor/Major updates for human review",
+      "matchPackagePatterns": [
+        "^org\\.springframework\\.boot:",
+        "^com\\.baomidou:mybatis-plus",
+        "^cn\\.dev33:sa-token",
+        "^org\\.redisson:"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "major"
+      ],
+      "groupName": "Core Java Enterprise Stack",
+      "automerge": false,
+      "addLabels": [
+        "manual-review"
+      ]
+    },
+    {
+      "description": "Group Vue 3 / Element Plus / Vite / TailwindCSS Minor/Major updates for human review",
+      "matchFileNames": [
+        "ui-admin/package.json"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "major"
+      ],
+      "groupName": "Frontend Vue 3 Ecosystem",
+      "automerge": false,
+      "addLabels": [
+        "manual-review"
+      ]
+    }
+  ]
+}

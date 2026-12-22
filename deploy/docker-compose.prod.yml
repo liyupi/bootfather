@@ -1,0 +1,175 @@
+name: bootfather-prod
+
+# BootFather Full-Stack Production Compose
+# Usage:
+#   MySQL 8 Stack:      docker compose -f deploy/docker-compose.prod.yml --profile mysql up -d --build
+#   PostgreSQL Stack:   docker compose -f deploy/docker-compose.prod.yml --profile pg up -d --build
+
+services:
+  mysql:
+    image: mysql:8.0
+    profiles: ["mysql"]
+    container_name: bootfather-prod-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${BF_DB_PASSWORD:?Set BF_DB_PASSWORD in environment or .env before starting production stack}
+      MYSQL_DATABASE: ${BF_DB_NAME:-bootfather}
+      TZ: Asia/Shanghai
+    volumes:
+      - bf_prod_mysql_data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysqladmin ping -h localhost -uroot"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+    networks:
+      - bootfather-net
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    profiles: ["pg"]
+    container_name: bootfather-prod-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${BF_DB_NAME:-bootfather}
+      POSTGRES_USER: ${BF_PG_USER:-bootfather}
+      POSTGRES_PASSWORD: ${BF_DB_PASSWORD:?Set BF_DB_PASSWORD in environment or .env before starting production stack}
+      TZ: Asia/Shanghai
+    volumes:
+      - bf_prod_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${BF_PG_USER:-bootfather} -d ${BF_DB_NAME:-bootfather}"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+    networks:
+      - bootfather-net
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["mysql", "pg"]
+    container_name: bootfather-prod-redis
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${BF_REDIS_PASSWORD:?Set BF_REDIS_PASSWORD in environment or .env before starting production stack}
+    command: redis-server --requirepass ${BF_REDIS_PASSWORD:?Set BF_REDIS_PASSWORD in environment or .env before starting production stack} --appendonly yes
+    volumes:
+      - bf_prod_redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDISCLI_AUTH\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - bootfather-net
+
+  server-mysql:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.server
+    profiles: ["mysql"]
+    container_name: bootfather-prod-server-mysql
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql,prod
+      SERVER_PORT: 8080
+      BF_MYSQL_HOST: mysql
+      BF_MYSQL_PORT: 3306
+      BF_MYSQL_USER: root
+      BF_DB_NAME: ${BF_DB_NAME:-bootfather}
+      BF_DB_PASSWORD: ${BF_DB_PASSWORD:?Set BF_DB_PASSWORD in environment or .env before starting production stack}
+      BF_REDIS_ENABLED: "true"
+      BF_REDIS_HOST: redis
+      BF_REDIS_PORT: 6379
+      BF_REDIS_PASSWORD: ${BF_REDIS_PASSWORD:?Set BF_REDIS_PASSWORD in environment or .env before starting production stack}
+      BF_STORAGE_PROVIDER: ${BF_STORAGE_PROVIDER:-local}
+      BF_STORAGE_LOCAL_DIR: /app/data/uploads
+      # Keep false with `server.forward-headers-strategy: native`: Tomcat RemoteIpValve strips trusted proxy hops and sets clean request.remoteAddr
+      BF_TRUST_FORWARD_HEADERS: "false"
+      # REQUIRED in production: inject a strong random 32-hex SM4 key (`openssl rand -hex 16`)
+      BOOTFATHER_SECURITY_FIELD_SM4_KEY: ${BOOTFATHER_SECURITY_FIELD_SM4_KEY:?Set BOOTFATHER_SECURITY_FIELD_SM4_KEY (32 hex chars) before starting production stack}
+      # Comma-separated allowed Origin allowlist for state-changing requests (override with your production domain)
+      BOOTFATHER_SECURITY_ALLOWED_ORIGINS: ${BOOTFATHER_SECURITY_ALLOWED_ORIGINS:-http://localhost,http://127.0.0.1}
+    volumes:
+      - bf_prod_uploads:/app/data/uploads
+    networks:
+      bootfather-net:
+        aliases:
+          - server
+
+  server-pg:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.server
+    profiles: ["pg"]
+    container_name: bootfather-prod-server-pg
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: pg,prod
+      SERVER_PORT: 8080
+      BF_PG_HOST: postgres
+      BF_PG_PORT: 5432
+      BF_PG_USER: ${BF_PG_USER:-bootfather}
+      BF_DB_NAME: ${BF_DB_NAME:-bootfather}
+      BF_DB_PASSWORD: ${BF_DB_PASSWORD:?Set BF_DB_PASSWORD in environment or .env before starting production stack}
+      BF_REDIS_ENABLED: "true"
+      BF_REDIS_HOST: redis
+      BF_REDIS_PORT: 6379
+      BF_REDIS_PASSWORD: ${BF_REDIS_PASSWORD:?Set BF_REDIS_PASSWORD in environment or .env before starting production stack}
+      BF_STORAGE_PROVIDER: ${BF_STORAGE_PROVIDER:-local}
+      BF_STORAGE_LOCAL_DIR: /app/data/uploads
+      # Keep false with `server.forward-headers-strategy: native`: Tomcat RemoteIpValve strips trusted proxy hops and sets clean request.remoteAddr
+      BF_TRUST_FORWARD_HEADERS: "false"
+      # REQUIRED in production: inject a strong random 32-hex SM4 key (`openssl rand -hex 16`)
+      BOOTFATHER_SECURITY_FIELD_SM4_KEY: ${BOOTFATHER_SECURITY_FIELD_SM4_KEY:?Set BOOTFATHER_SECURITY_FIELD_SM4_KEY (32 hex chars) before starting production stack}
+      # Comma-separated allowed Origin allowlist for state-changing requests (override with your production domain)
+      BOOTFATHER_SECURITY_ALLOWED_ORIGINS: ${BOOTFATHER_SECURITY_ALLOWED_ORIGINS:-http://localhost,http://127.0.0.1}
+    volumes:
+      - bf_prod_uploads:/app/data/uploads
+    networks:
+      bootfather-net:
+        aliases:
+          - server
+
+  ui:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.ui
+    profiles: ["mysql", "pg"]
+    container_name: bootfather-prod-ui
+    restart: unless-stopped
+    depends_on:
+      server-mysql:
+        condition: service_started
+        required: false
+      server-pg:
+        condition: service_started
+        required: false
+    ports:
+      - "${BF_HTTP_PORT:-80}:80"
+    networks:
+      - bootfather-net
+
+volumes:
+  bf_prod_mysql_data:
+  bf_prod_pg_data:
+  bf_prod_redis_data:
+  bf_prod_uploads:
+
+networks:
+  bootfather-net:
+    driver: bridge
