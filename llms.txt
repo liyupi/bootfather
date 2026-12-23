@@ -6,6 +6,9 @@ BootFather combines production-grade enterprise backend foundations (RBAC with 5
 
 - Official Website: https://bootfather.com
 - Live Demo: https://demo.bootfather.com
+- Free Documentation: https://bootfather.com/docs
+- Enterprise Solutions (12 Illustrated Guides): https://bootfather.com/solutions
+- Architecture Comparisons (8 Technical Guides): https://bootfather.com/compare
 - Template Marketplace: https://bootfather.com/templates
 - License: MIT (100% free for commercial use, zero paywalled base documentation)
 - Default Telemetry: Disabled (`bootfather.telemetry.enabled=false`)

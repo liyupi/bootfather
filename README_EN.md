@@ -22,6 +22,8 @@
   <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=top-cta"><b>Live Demo</b></a> &nbsp;·&nbsp;
   <a href="https://bootfather.com/?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=top-nav">Website</a> &nbsp;·&nbsp;
   <a href="https://bootfather.com/docs?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=top-docs">Free Docs</a> &nbsp;·&nbsp;
+  <a href="https://bootfather.com/solutions?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=top-solutions">Solutions</a> &nbsp;·&nbsp;
+  <a href="https://bootfather.com/compare?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=top-compare">Architecture Comparisons</a> &nbsp;·&nbsp;
   <a href="https://bootfather.com/templates?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=top-templates">Commercial Templates</a> &nbsp;·&nbsp;
   <a href="https://gitee.com/liyupi/bootfather">Gitee Mirror</a> &nbsp;·&nbsp;
   <a href="./README.md">简体中文</a> &nbsp;·&nbsp;
@@ -196,7 +198,7 @@ Once started, open `http://localhost:5173` for the admin console and `http://loc
 
 ## Documentation & Transparent Open-Core Ecosystem
 
-All core documentation is completely free and available inside this repository as well as online at [bootfather.com/docs](https://bootfather.com/docs?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=docs-section), covering [Quick Start](./docs/quickstart.md), [Architecture](./docs/architecture.md), [AI Gateway & RAG](./docs/ai-gateway-and-rag.md), [MCP & Agent Graph](./docs/mcp-and-agent-graph.md), [Low-Code & Codegen](./docs/lowcode-and-codegen.md), [Plugins & Enterprise DBs](./docs/plugins-and-xinchuang.md), twelve in-depth user guides in `./docs/guide/`, and four practical cookbooks in `./docs/cookbook/`.
+All core documentation is completely free and available inside this repository as well as online at [bootfather.com/docs](https://bootfather.com/docs?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=docs-section), covering [Quick Start](./docs/quickstart.md), [Architecture](./docs/architecture.md), [AI Gateway & RAG](./docs/ai-gateway-and-rag.md), [MCP & Agent Graph](./docs/mcp-and-agent-graph.md), [Low-Code & Codegen](./docs/lowcode-and-codegen.md), [Plugins & Enterprise DBs](./docs/plugins-and-xinchuang.md), twelve in-depth user guides in `./docs/guide/`, and four practical cookbooks in `./docs/cookbook/`. For teams planning production rollouts or architecture trade-offs, we also publish twenty illustrated engineering deep-dives online across [Enterprise Solutions](https://bootfather.com/solutions?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=docs-solutions) (12 implementation guides) and [Architecture Comparisons](https://bootfather.com/compare?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=docs-compare) (8 technical comparisons).
 
 <p align="center">
   <img src="https://bootfather.com/media/readme/open-core-ecosystem" width="100%" alt="BootFather Open-Core and Modular Ecosystem Diagram" />

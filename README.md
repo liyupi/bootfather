@@ -22,6 +22,8 @@
   <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-cta"><b>在线体验演示站</b></a> &nbsp;·&nbsp;
   <a href="https://bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-nav">官方网站</a> &nbsp;·&nbsp;
   <a href="https://bootfather.com/docs?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-docs">免费在线文档</a> &nbsp;·&nbsp;
+  <a href="https://bootfather.com/solutions?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-solutions">行业解决方案</a> &nbsp;·&nbsp;
+  <a href="https://bootfather.com/compare?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-compare">架构选型对比</a> &nbsp;·&nbsp;
   <a href="https://bootfather.com/templates?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-templates">商业项目模板</a> &nbsp;·&nbsp;
   <a href="https://gitee.com/liyupi/bootfather">Gitee 国内镜像</a> &nbsp;·&nbsp;
   <a href="./README_EN.md">English</a> &nbsp;·&nbsp;
@@ -245,6 +247,8 @@ cd ui-admin && pnpm install && pnpm dev
 如果你是第一次上手 BootFather，我们建议你从[官方文档总览](./docs/guide/00-index.md)出发，沿着[五分钟快速启动](./docs/guide/01-quick-start.md)和[首次登录十分钟导览](./docs/guide/02-first-tour.md)跑通全流程，再按需深入阅读[权限与安全基线](./docs/guide/03-iam-and-security.md)、[多租户与基础设施](./docs/guide/04-tenant-and-infra.md)、[多模型网关与脱敏护栏](./docs/guide/05-ai-chat-and-models.md)、[权限感知 RAG 知识库](./docs/guide/06-rag-knowledge-base.md)、[受控 MCP 与 Agent 工作流](./docs/guide/07-mcp-and-agent-workflow.md)、[低代码与代码生成器](./docs/guide/08-lowcode-and-codegen.md)、[五大可逆插件实战](./docs/guide/09-plugins-guide.md)、[生产部署与信创手册](./docs/guide/10-production-deploy.md)以及[高频报错排障急救](./docs/guide/11-faq.md)。
 
 当你需要基于底座开展具体业务定制时，这四篇针对性实战指南可以帮你少走很多弯路，内容涵盖[新增标准业务模块](./docs/cookbook/add-new-module.md)、[十行代码暴露受控 MCP 工具](./docs/cookbook/add-mcp-tool.md)、[扩展大模型服务商与离线回放测试](./docs/cookbook/add-ai-model-provider.md)以及[构建零分叉行业项目模板](./docs/cookbook/build-industry-template.md)。
+
+如果你的团队正处于企业立项评估或架构选型阶段，官网还免费开放了二十篇配有架构原理图的深度工程专栏。你可以前往[行业解决方案专栏](https://bootfather.com/solutions?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=docs-solutions)查阅十二篇覆盖权限感知 RAG、ChatBI 安全问数、多租户隔离、AI 评测归因、国密信创与私有化部署的落地方案，也可以通过[架构选型对比专栏](https://bootfather.com/compare?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=docs-compare)了解八篇围绕技术栈升级、向量数据库选型、混合模型路由与多租户隔离模式的深度对比分析。
 
 ## 透明的 Open-Core 生态与官方商业模板
 
