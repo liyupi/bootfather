@@ -41,12 +41,12 @@ flowchart TB
 
 ## 2. 六步标准化落地流程
 
-### Step 1：按场景分层裁剪底座能力与插件（官方 8 套模板实证范式）
+### Step 1：按场景分层裁剪底座能力与插件（官方商业模板实证范式）
 不必在每个下游项目中一刀切保留全部 15 个模块，在模板启动模块 `tpl-<industry>-server/pom.xml` 中按真实业务边界精准选装：
 
 | 装配档位 | 适用业务场景 | 多租户与 AI 策略 | 官方实证样例 |
 | :--- | :--- | :--- | :--- |
-| **企业 / SaaS 旗舰多租户档** | 客服 RAG、AI SaaS 计费、ChatBI、政企审批中台 | 开启多租户（`bootfather.tenant.enabled=true`），仅保留场景必需的 1–2 个 `bootfather-module-*` 插件，摘除无关插件降低攻击面 | 模板 #1–#4（客服、SaaS 计费、ChatBI、合规审批） |
+| **企业 / SaaS 旗舰多租户档** | 客服 RAG、AI SaaS 计费、ChatBI、政企审批中台、AI Agent 评测归因 | 开启多租户（`bootfather.tenant.enabled=true`），仅保留场景必需的 1–2 个 `bootfather-module-*` 插件，摘除无关插件降低攻击面 | 模板 #1–#4、#9（客服、SaaS 计费、ChatBI、合规审批、Agent 评测归因） |
 | **纯金融 / 传统业务零 AI 精简档** | 聚合支付中台、财务对账、传统 ERP/CRM | **完全不引入 `bootfather-core-ai` 与 `bootfather-ai-adapter-springai`**，并通过 ArchUnit + Classpath 测试校验零大模型依赖 | 模板 #5（微信/支付宝/Stripe 收银与 T+1 对账） |
 | **极简单租户入门与科研档** | 个人/小组工具、垂直效率应用、高校科研与课设参考 | 默认 `bootfather.tenant.enabled=false`（支持通过 `BF_TENANT_ENABLED=true` 一行热切多租户），去除冗余插件，10 分钟可读懂全栈链路 | 模板 #6–#8（AI 文档笔记、动态表单工单、科研助教） |
 
