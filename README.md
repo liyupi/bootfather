@@ -258,7 +258,7 @@ cd ui-admin && pnpm install && pnpm dev
   <img src="https://bootfather.com/media/readme/open-core-ecosystem-zh" width="100%" alt="BootFather Open-Core 模块化生态架构图，展示 MIT 开源核心底座、五个可开关可移除的扩展插件以及基于零分叉底座构建的行业项目模板" />
 </p>
 
-为了支撑开源底座长期高频迭代，团队在底座之上基于零分叉继承模式，按不同业务场景裁剪装配出了十套开箱即用的垂直行业商业与实战项目模板，并统一聚合在 [bootfather.com/templates](https://bootfather.com/templates?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-templates) 平台。所有付费模板均提供无加密完整源码、双数据库验证、专属生产运维手册以及配套的 AI 辅助二次开发提示词，企业客户还可以在 [bootfather.com/enterprise](https://bootfather.com/enterprise?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-enterprise) 与[正版授权核验中心](https://bootfather.com/pricing/verify?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-verify)获取正式商用授权与合规支持。
+为了支撑开源底座长期高频迭代，团队在底座之上基于零分叉继承模式，按不同业务场景裁剪装配出了十一套开箱即用的垂直行业商业与实战项目模板，并统一聚合在 [bootfather.com/templates](https://bootfather.com/templates?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-templates) 平台。所有付费模板均提供无加密完整源码、双数据库验证、专属生产运维手册以及配套的 AI 辅助二次开发提示词，企业客户还可以在 [bootfather.com/enterprise](https://bootfather.com/enterprise?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-enterprise) 与[正版授权核验中心](https://bootfather.com/pricing/verify?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-verify)获取正式商用授权与合规支持。
 
 | 序号 | 官方无加密行业与实战项目模板 | 底座装配与裁剪策略 | 核心业务闭环亮点 | 了解更多 |
 | :-: | :--- | :--- | :--- | :---: |
@@ -272,6 +272,7 @@ cd ui-admin && pnpm install && pnpm dev
 | 8 | 校园科研文献检索与智能助教参考模板 | 轻量单租户内核搭配课题组权限隔离 | 课题组文献数据库级隔离、苏格拉底启发与精读双模式助教、难点热力图与多文献对比 | [查看详情](https://bootfather.com/templates/campus-research-rag-assistant?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-8) |
 | 9 | 企业级 AI Agent 评测与坏例归因平台（EvalOps） | 多租户旗舰内核搭配 ChatBI AST 与 AI Bridge 插件 | 过程+结果双层评测、AST SQL 执行结果比对、内网离线 JSONL 导入、版本回归 Diff 与固定评测 Skill | [查看详情](https://bootfather.com/templates/ai-agent-eval-studio?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-9) |
 | 10 | 新零售品牌电商商城与 AI 导购分销平台 | 多租户旗舰内核搭配统一支付插件（2027 C+B 双端架构） | 2027 东方器物旗舰前台 + 手机 5-Tab 适配、分布式锁防超卖、微信支付宝收银、售后退款回库、AI 脱敏导购与商家驾驶舱 | [查看详情](https://bootfather.com/templates/ai-commerce-storefront?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-10) |
+| 11 | AI 知识付费专栏网校与伴学题库平台 | 多租户旗舰内核搭配统一支付插件（2027 C+B 双端架构） | 2027 温润宣纸数字书院 + 手机 5-Tab、服务端付费墙、三栏阅读与 PII 脱敏 AI 伴学、自动判分错题本、2× 结业证书与 AI 章节出题 | [查看详情](https://bootfather.com/templates/ai-knowledge-academy?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-11) |
 
 ## 常见问题
 
@@ -280,7 +281,7 @@ cd ui-admin && pnpm install && pnpm dev
 <details>
 <summary><b>1. BootFather 开源底座真的可以免费用于商业项目吗？收费边界在哪里？</b></summary>
 
-完全可以。本仓库中的全部十五个核心与参考插件模块、Vue 3.5 前端管理台以及十二篇官方使用文档均采用 MIT 协议永久开源，个人和企业都可以免费商用、闭源二次开发以及私有化部署。商业收费部分仅围绕基于底座扩展出来的十套垂直行业无加密完整源码模板、生产运维避坑手册、信创合规增强插件以及企业正式商用授权服务展开，开源底座本身没有任何功能阉割或隐藏限制。
+完全可以。本仓库中的全部十五个核心与参考插件模块、Vue 3.5 前端管理台以及十二篇官方使用文档均采用 MIT 协议永久开源，个人和企业都可以免费商用、闭源二次开发以及私有化部署。商业收费部分仅围绕基于底座扩展出来的十一套垂直行业无加密完整源码模板、生产运维避坑手册、信创合规增强插件以及企业正式商用授权服务展开，开源底座本身没有任何功能阉割或隐藏限制。
 </details>
 
 <details>
