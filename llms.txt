@@ -31,7 +31,7 @@ BootFather combines production-grade enterprise backend foundations (RBAC with 5
 
 ## Architecture, Developer Cookbook & AI Agent Handoff
 
-- [Repository Overview (Chinese)](./README.md): Full project introduction, architecture diagram, 15-module matrix, and 9 commercial template matrix.
+- [Repository Overview (Chinese)](./README.md): Full project introduction, architecture diagram, 15-module matrix, and 10 commercial template matrix.
 - [Repository Overview (English)](./README_EN.md): English overview for global developers and search engines.
 - [Architecture Specification](./docs/architecture.md): Clean-room design, AI Anti-Corruption Layer (ACL) enforced by ArchUnit, Capability Seams, and dual-DB architecture.
 - [Repository Map for AI Agents](./REPO_MAP.md): Module graph, 50 `bf_*` tables, Flyway `V15+` rules, seed ID ranges, and anti-regression guardrails.
@@ -41,9 +41,9 @@ BootFather combines production-grade enterprise backend foundations (RBAC with 5
 - [AI Coding Kit](./ai-coding-kit/README.md): Ready-to-use `.cursorrules`, agent skills, and engineering prompts.
 - [Third-Party Notices](./THIRD_PARTY_NOTICES.md): Complete open-source license inventory.
 
-## Official Commercial Templates (9 Production-Verified Unencrypted Repositories)
+## Official Commercial Templates (10 Production-Verified Unencrypted Repositories)
 
-All 9 vertical templates extend `BootFather Core` with zero core forks, selective plugin pruning, dual MySQL 8 & PostgreSQL 17 (`pgvector`) Flyway migrations (`V100+`), ArchUnit architecture guards, responsive Vue 3.5 light/dark/bilingual UIs, production Docker/Nginx deployment kits, and 100% unencrypted full source code:
+All 10 vertical templates extend `BootFather Core` with zero core forks, selective plugin pruning, dual MySQL 8 & PostgreSQL 17 (`pgvector`) Flyway migrations (`V100+`), ArchUnit architecture guards, responsive Vue 3.5 light/dark/bilingual UIs, production Docker/Nginx deployment kits, and 100% unencrypted full source code:
 
 - [Template #1: Enterprise AI Customer Service & Permission-Aware RAG Ticketing](https://bootfather.com/templates/ai-customer-service-rag) (Multi-tenant flagship + `workflow`): Agent workbench, embeddable widget, PII redaction, SLA ticketing, HITL refund approval.
 - [Template #2: Full-Stack AI SaaS Subscription Billing & Multi-Tenant Monetization](https://bootfather.com/templates/ai-saas-billing-multitenant) (Multi-tenant flagship + `pay`): Workspaces, subscription plans, credit wallet ledger, AI Studio metering, coupons, WeChat/Alipay/Stripe idempotent checkout.
@@ -54,3 +54,4 @@ All 9 vertical templates extend `BootFather Core` with zero core forks, selectiv
 - [Template #7: AI Dynamic Form & Smart Ticket Starter](https://bootfather.com/templates/ai-dynamic-form-ticket-starter) (Single-tenant starter + `core-codegen`): Natural-language JSON Schema form builder, login-free public portal (`/f/:formCode`), AI ticket triage, 9-file code generator.
 - [Template #8: Campus Research RAG & Socratic AI Tutor](https://bootfather.com/templates/campus-research-rag-assistant) (Single-tenant starter + lab-level RBAC): SQL-level department/lab isolation, dual Socratic/Deep-Read AI tutor with clickable citations, course difficulty heatmap, multi-paper comparison matrix.
 - [Template #9: Enterprise AI Agent Evaluation & Badcase Attribution Studio (EvalOps)](https://bootfather.com/templates/ai-agent-eval-studio) (Multi-tenant flagship + `chatbi` + `ai-bridge`): Layered process + result evaluation for ChatBI Text2SQL execution accuracy, Help Doc RAG recall/faithfulness, and rubric LLM-as-a-Judge, intranet offline JSONL trace import, run-to-run regression diffing, badcase review workbench, and a built-in zero-external-network Agent Eval Skill.
+- [Template #10: 2027 New Retail Brand E-Commerce Storefront & AI Shopping Guide](https://bootfather.com/templates/ai-commerce-storefront) (Multi-tenant flagship + `pay`, 2027 Dual-Portal C+B Architecture): Editorial warm-ivory & terracotta C-end storefront with 390px 5-tab mobile adaptation, multi-SKU Redisson anti-oversell lock, coupon/distribution commission ledger, WeChat/Alipay sandbox & production cashier, refund inventory rollback, PII-redacted AI shopping guide & copywriter, and modern B-end merchant cockpit with ECharts 6.
