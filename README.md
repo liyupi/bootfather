@@ -258,7 +258,7 @@ cd ui-admin && pnpm install && pnpm dev
   <img src="https://bootfather.com/media/readme/open-core-ecosystem-zh" width="100%" alt="BootFather Open-Core 模块化生态架构图，展示 MIT 开源核心底座、五个可开关可移除的扩展插件以及基于零分叉底座构建的行业项目模板" />
 </p>
 
-为了支撑开源底座长期高频迭代，团队在底座之上基于零分叉继承模式，按不同业务场景裁剪装配出了十二套开箱即用的垂直行业商业与实战项目模板，并统一聚合在 [bootfather.com/templates](https://bootfather.com/templates?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-templates) 平台。所有付费模板均提供无加密完整源码、双数据库验证、专属生产运维手册以及配套的 AI 辅助二次开发提示词，企业客户还可以在 [bootfather.com/enterprise](https://bootfather.com/enterprise?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-enterprise) 与[正版授权核验中心](https://bootfather.com/pricing/verify?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-verify)获取正式商用授权与合规支持。
+为了支撑开源底座长期高频迭代，团队在底座之上基于零分叉继承模式，按不同业务场景裁剪装配出了二十套开箱即用的垂直行业商业与实战项目模板，并统一聚合在 [bootfather.com/templates](https://bootfather.com/templates?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-templates) 平台。所有付费模板均提供无加密完整源码、双数据库验证、专属生产运维手册以及配套的 AI 辅助二次开发提示词，企业客户还可以在 [bootfather.com/enterprise](https://bootfather.com/enterprise?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-enterprise) 与[正版授权核验中心](https://bootfather.com/pricing/verify?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-verify)获取正式商用授权与合规支持。
 
 | 序号 | 官方无加密行业与实战项目模板 | 底座装配与裁剪策略 | 核心业务闭环亮点 | 了解更多 |
 | :-: | :--- | :--- | :--- | :---: |
@@ -271,9 +271,17 @@ cd ui-admin && pnpm install && pnpm dev
 | 7 | AI 动态表单与智能工单流转实战模板 | 轻量单租户内核搭配低代码与代码生成模块 | 自然语言一键生成表单 Schema、免登录公开填报门户、AI 智能分诊与工单流转 | [查看详情](https://bootfather.com/templates/ai-dynamic-form-ticket-starter?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-7) |
 | 8 | 校园科研文献检索与智能助教参考模板 | 轻量单租户内核搭配课题组权限隔离 | 课题组文献数据库级隔离、苏格拉底启发与精读双模式助教、难点热力图与多文献对比 | [查看详情](https://bootfather.com/templates/campus-research-rag-assistant?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-8) |
 | 9 | 企业级 AI Agent 评测与坏例归因平台（EvalOps） | 多租户旗舰内核搭配 ChatBI AST 与 AI Bridge 插件 | 过程+结果双层评测、AST SQL 执行结果比对、内网离线 JSONL 导入、版本回归 Diff 与固定评测 Skill | [查看详情](https://bootfather.com/templates/ai-agent-eval-studio?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-9) |
-| 10 | 新零售品牌电商商城与 AI 导购分销平台 | 多租户旗舰内核搭配统一支付插件（2027 C+B 双端架构） | 2027 东方器物旗舰前台 + 手机 5-Tab 适配、分布式锁防超卖、微信支付宝收银、售后退款回库、AI 脱敏导购与商家驾驶舱 | [查看详情](https://bootfather.com/templates/ai-commerce-storefront?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-10) |
-| 11 | AI 知识付费专栏网校与伴学题库平台 | 多租户旗舰内核搭配统一支付插件（2027 C+B 双端架构） | 2027 温润宣纸数字书院 + 手机 5-Tab、服务端付费墙、三栏阅读与 PII 脱敏 AI 伴学、自动判分错题本、2× 结业证书与 AI 章节出题 | [查看详情](https://bootfather.com/templates/ai-knowledge-academy?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-11) |
-| 12 | 连锁门店本地生活预约、排班与扫码核销平台 | 多租户旗舰内核搭配统一支付插件（2027 C+B 双端架构） | 2027 海岸美学预约前台 + 手机 5-Tab、Redisson 分布式锁防撞单与双锁改期、会员次卡原子扣次流水、2× Canvas 核销凭证、8 位码幂等核销与 AI 坪效诊断 | [查看详情](https://bootfather.com/templates/local-service-booking-hub?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-12) |
+| 10 | 新零售品牌电商商城与 AI 导购分销平台 | 多租户旗舰内核搭配统一支付插件（消费级前台与商家后台双端） | 暖砂瓷白品牌商城前台与手机五栏导航、并发下单防超卖、微信支付宝收银、售后退款自动回库、隐私脱敏 AI 导购以及商家经营驾驶舱 | [查看详情](https://bootfather.com/templates/ai-commerce-storefront?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-10) |
+| 11 | AI 知识付费专栏网校与伴学题库平台 | 多租户旗舰内核搭配统一支付插件（学员书院与教务后台双端） | 温润宣纸数字书院与手机五栏导航、后端防抓包付费墙、宽幅沉浸阅读与隐私脱敏 AI 伴学、自动判分错题本、高清结业证书以及 AI 章节一键出题 | [查看详情](https://bootfather.com/templates/ai-knowledge-academy?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-11) |
+| 12 | 连锁门店本地生活预约、排班与扫码核销平台 | 多租户旗舰内核搭配统一支付插件（顾客预约与门店核销双端） | 海岸美学预约前台与手机五栏导航、分布式锁防撞单与安全改期、会员次卡自动扣减与退还、高清电子票券、八位码扫码核销以及 AI 闲时坪效诊断 | [查看详情](https://bootfather.com/templates/local-service-booking-hub?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-12) |
+| 13 | 智能 B2B CRM 客户公海、商机漏斗与 AI 销售助手 | 多租户旗舰内核（现代浅色生产力工作台架构） | 清爽浅色销售工作台、客户公海查重与并发防撞抢单、五阶段商机看板、客户全景跟进抽屉、全局快捷键搜索、分期回款对账以及自动隐藏隐私的 AI 销售助手 | [查看详情](https://bootfather.com/templates/ai-crm-sales-pipeline?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-13) |
+| 14 | 智慧社区医疗慢病随访、挂号问诊与 AI 健康助手 | 多租户旗舰内核（支持按需切换单租户，患者与医生双端） | 柔和护眼的适老健康门户、名医七日分时段防撞挂号、血压血糖双轴趋势图与高风险自动预警、医生主动随访处置、每日用药打卡以及合规 AI 健康科普 | [查看详情](https://bootfather.com/templates/smart-health-clinic-ai?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-14) |
+| 15 | 智慧餐饮扫码点餐、桌台排队与后厨 KDS 协同系统 | 多租户旗舰内核搭配统一支付插件（食客点餐、后厨大屏与门店三态） | 高食欲棚拍扫码点餐与多规格核价、微信支付宝与会员储值收银、在线排号取号、深炭高对比后厨实时出餐大屏超时提醒以及 AI 聚餐配菜助手 | [查看详情](https://bootfather.com/templates/smart-dining-order-pos?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-15) |
+| 16 | 智能招聘求职、AI 简历诊断与企业 ATS 人才库系统 | 多租户旗舰内核（求职前台与企业 HR 招聘看板双端） | 极简高信任度招聘门户、五维人岗匹配雷达实时测算、隐私脱敏 AI 简历逐段诊断与模拟面试官、企业 HR 四列招聘管道看板以及候选人名册导出 | [查看详情](https://bootfather.com/templates/ai-talent-recruit-portal?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-16) |
+| 17 | 轻量进销存 ERP、多仓 WMS 与 AI 补货预测系统 | 多租户旗舰内核（现代精工供应链工作台架构） | 清爽精工多仓库存水位驾驶舱、并发锁严格防止负库存与无死锁跨仓调拨、实盘盈亏校准、往来应收应付核销以及自动保护隐私的 AI 智能补货预测 | [查看详情](https://bootfather.com/templates/smart-erp-inventory-wms?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-17) |
+| 18 | 垂直内容社区、问答圈子与付费专栏星球平台 | 多租户旗舰内核搭配统一支付插件（社区前台与合规审核后台双端） | 舒展三栏创作者信息流与居中发帖导航、后端防抓包 220 字试读付费墙、双层敏感词防绕过审核、微信支付宝收银以及 AI 长文精华摘要 | [查看详情](https://bootfather.com/templates/creator-community-circle?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-18) |
+| 19 | 企业级多端官网 CMS、产品展厅与 AI 售前获客门户 | 多租户旗舰内核（中英双语企业官网与零代码后台双端） | 零代码实时编辑首页标题、搜索关键词与双语动态、工业级产品参数展厅、全天候自动隐藏隐私的 AI 售前顾问以及按意向自动评级的商机线索池 | [查看详情](https://bootfather.com/templates/corporate-cms-ai-leadgen?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-19) |
+| 20 | 乡村振兴农产品防篡改溯源、助农商城与产销大数据平台 | 精简单租户内核（支持一键切换多租户）搭配统一支付插件 | 原产地田园风格助农商城、国家标准国密 SM3 防篡改链式溯源与高清防伪护照生成、产销可视化大数据驾驶舱以及 AI 农技与滞销帮扶卖点助手 | [查看详情](https://bootfather.com/templates/agri-trace-rural-commerce?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-20) |
 
 ## 常见问题
 
@@ -282,7 +290,7 @@ cd ui-admin && pnpm install && pnpm dev
 <details>
 <summary><b>1. BootFather 开源底座真的可以免费用于商业项目吗？收费边界在哪里？</b></summary>
 
-完全可以。本仓库中的全部十五个核心与参考插件模块、Vue 3.5 前端管理台以及十二篇官方使用文档均采用 MIT 协议永久开源，个人和企业都可以免费商用、闭源二次开发以及私有化部署。商业收费部分仅围绕基于底座扩展出来的十二套垂直行业无加密完整源码模板、生产运维避坑手册、信创合规增强插件以及企业正式商用授权服务展开，开源底座本身没有任何功能阉割或隐藏限制。
+完全可以。本仓库中的全部十五个核心与参考插件模块、Vue 3.5 前端管理台以及十二篇官方使用文档均采用 MIT 协议永久开源，个人和企业都可以免费商用、闭源二次开发以及私有化部署。商业收费部分仅围绕基于底座扩展出来的二十套垂直行业无加密完整源码模板、生产运维避坑手册、信创合规增强插件以及企业正式商用授权服务展开，开源底座本身没有任何功能阉割或隐藏限制。
 </details>
 
 <details>
