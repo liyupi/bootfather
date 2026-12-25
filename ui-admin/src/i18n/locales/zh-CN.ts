@@ -2299,4 +2299,11 @@ export default {
       BILLING: '账单与授权',
     },
   },
+  staticDemo: {
+    badge: '离线交互演示模式',
+    hint: '由 MSW v2 网络层驱动，全部增删改查与 AI 流式对话均可真实体验，刷新页面可恢复预置数据',
+    reset: '重置演示数据',
+    sourceLink: '获取开源底座与模板',
+    close: '关闭演示提示条',
+  },
 };

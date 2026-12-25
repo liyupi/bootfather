@@ -35,4 +35,12 @@ registerUnauthorizedHandler(() => {
   }
 });
 
-app.mount('#app');
+async function bootstrap(): Promise<void> {
+  if (import.meta.env.VITE_STATIC_DEMO === 'true') {
+    const { startStaticDemoMock } = await import('./mocks/browser');
+    await startStaticDemoMock();
+  }
+  app.mount('#app');
+}
+
+void bootstrap();

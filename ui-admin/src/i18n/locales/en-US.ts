@@ -2299,4 +2299,11 @@ export default {
       BILLING: 'Billing & License',
     },
   },
+  staticDemo: {
+    badge: 'Offline Interactive Demo',
+    hint: 'Powered by MSW v2 network interception. Full CRUD and AI SSE streaming work locally; refresh to reset seed data.',
+    reset: 'Reset Demo Data',
+    sourceLink: 'Get Source & Templates',
+    close: 'Dismiss demo banner',
+  },
 };

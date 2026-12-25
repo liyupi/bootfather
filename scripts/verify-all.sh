@@ -313,9 +313,13 @@ step_header "6/6" "Frontend Typecheck & Production Build (ui-admin)"
   cd ui-admin
   pnpm typecheck
   pnpm build
+  if [ -f dist/mockServiceWorker.js ] || grep -rn 'mockServiceWorker' dist/; then
+    echo "[FAIL] Static demo mock worker leaked into production ui-admin/dist/ bundle!" >&2
+    exit 1
+  fi
 )
 
-pass_msg "Frontend pnpm typecheck && pnpm build PASSED."
+pass_msg "Frontend pnpm typecheck && pnpm build (0 mock residue in prod dist/) PASSED."
 
 END_TS="$(date +%s)"
 ELAPSED="$((END_TS - START_TS))"

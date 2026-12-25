@@ -29,7 +29,12 @@
 - 所有 AI 模型输出、知识库切片预览、ChatBI 解释说明等 Markdown 内容，**必须通过 `src/utils/markdown.ts` 的 `renderSafeMarkdown()` 渲染**（内置原始 HTML 标签转义 + `http/https/mailto` URL 协议白名单，彻底阻断 `javascript:` / `data:` / `<script>` XSS）。
 - **严禁**将后端或用户输入未经 `renderSafeMarkdown()` 直接塞入 `v-html`。
 
-## 6. 视觉风格与必跑验证命令
+## 6. 离线静态演示层铁律（MSW v2 + 零生产残留）
+
+- 所有离线演示与前端独立开发仿真处理器统一收口在 `src/mocks/` 下（基于 MSW v2 网络层拦截 + 标准 Web `ReadableStream` SSE 仿真），**严禁在业务组件或 `src/api/*.ts` 中编写 `if (isMock)` 分支或引入旧式 `Mock.js`**。
+- 仅在显式开启 `VITE_STATIC_DEMO=true`（`pnpm dev:demo` / `pnpm build:demo`）时通过动态 `import('./mocks/browser')` 与 Vite 插件挂载 `mockServiceWorker.js`；常规生产构建 `pnpm build` 产出 `dist/` 中严禁包含任何 `mockServiceWorker.js` 或仿真代码（由 `../scripts/verify-all.sh` Gate 6 自动硬阻断）。
+
+## 7. 视觉风格与必跑验证命令
 
 - 延续现代极简企业级设计语言（TailwindCSS v4 + Element Plus + `src/styles/main.css` Design Tokens，支持浅色/暗黑切换，拒绝廉价花哨动效）。
 - 任何前端改动完成后，**必须运行并通过**：
