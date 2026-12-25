@@ -183,11 +183,11 @@ git clone https://github.com/liyupi/bootfather.git
 cd bootfather && cp .env.example .env
 
 # 2. Start MySQL 8 (port 13306) and Redis 7 (port 16379)
-#    Replace `mysql` with `pg` to run PostgreSQL 17 + pgvector (port 15432)
+# Replace `mysql` with `pg` to run PostgreSQL 17 + pgvector (port 15432)
 docker compose -f deploy/docker-compose.mysql.yml up -d
 
 # 3. Install reactor modules and launch the Spring Boot 4 backend
-#    Append -Dspring-boot.run.profiles=pg when using PostgreSQL
+# Append -Dspring-boot.run.profiles=pg when using PostgreSQL
 mvn -q install -DskipTests && mvn -pl bootfather-server spring-boot:run
 
 # 4. Launch the Vue 3.5 Admin Console in a second terminal
@@ -204,6 +204,6 @@ All core documentation is completely free and available inside this repository a
   <img src="https://bootfather.com/media/readme/open-core-ecosystem" width="100%" alt="BootFather Open-Core and Modular Ecosystem Diagram" />
 </p>
 
-`BootFather Core` remains permanently open source under the [MIT License](./LICENSE) (full dependency notices in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)). To fund ongoing open-source maintenance, twenty production-verified, 100% unencrypted vertical commercial and starter templates built zero-fork on top of BootFather Core—spanning 2027 Dual-Portal New Retail E-Commerce, AI Knowledge Academy, Local Service Multi-Store Booking, Intelligent B2B CRM Pipeline, Smart Community Health & Chronic Care AI, Smart Dining QR Ordering & Kitchen KDS, AI Talent Recruit & HR ATS, Lightweight Multi-Warehouse ERP/WMS, Creator Community & Paid Planet, Bilingual Corporate CMS & AI Pre-Sales LeadGen, Rural Commerce with SM3 Anti-Tamper Traceability, plus AI Customer Service RAG, Multi-Tenant AI SaaS Billing, AST-Guarded ChatBI Cockpit, Enterprise Knowledge Approval, Agent EvalOps Studio, Zero-AI Payment Hub, and 3 academic/starter templates—are available on [bootfather.com/templates](https://bootfather.com/templates?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=footer).
+`BootFather Core` remains permanently open source under the [MIT License](./LICENSE) (full dependency notices in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)). To fund ongoing open-source maintenance, twenty production-verified, 100% unencrypted vertical commercial and starter templates built zero-fork on top of BootFather Core—spanning Dual-Portal New Retail E-Commerce, AI Knowledge Academy, Local Service Multi-Store Booking, Intelligent B2B CRM Pipeline, Smart Community Health & Chronic Care AI, Smart Dining QR Ordering & Kitchen KDS, AI Talent Recruit & HR ATS, Lightweight Multi-Warehouse ERP/WMS, Creator Community & Paid Planet, Bilingual Corporate CMS & AI Pre-Sales LeadGen, Rural Commerce with SM3 Anti-Tamper Traceability, plus AI Customer Service RAG, Multi-Tenant AI SaaS Billing, AST-Guarded ChatBI Cockpit, Enterprise Knowledge Approval, Agent EvalOps Studio, Zero-AI Payment Hub, and 3 academic/starter templates—are available on [bootfather.com/templates](https://bootfather.com/templates?utm_source=github&utm_medium=readme_en&utm_campaign=bootfather&utm_content=footer).
 
 BootFather is maintained by [liyupi](https://github.com/liyupi) and the YuYuan team, creators of [ai-guide](https://github.com/liyupi/ai-guide), [codefather](https://github.com/liyupi/codefather), [mianshiya](https://github.com/liyupi/mianshiya), and [vibefather](https://github.com/liyupi/vibefather). See [CONTRIBUTING.md](./CONTRIBUTING.md) and [SECURITY.md](./SECURITY.md) to get involved—and if BootFather saves your team weeks of foundational engineering, a Star on GitHub is always deeply appreciated.
