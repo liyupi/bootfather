@@ -13,7 +13,6 @@ const app = createApp(App);
 const pinia = createPinia();
 
 app.use(pinia);
-app.use(router);
 app.use(i18n);
 app.use(ElementPlus);
 app.directive('permission', permissionDirective);
@@ -40,6 +39,8 @@ async function bootstrap(): Promise<void> {
     const { startStaticDemoMock } = await import('./mocks/browser');
     await startStaticDemoMock();
   }
+  app.use(router);
+  await router.isReady();
   app.mount('#app');
 }
 
