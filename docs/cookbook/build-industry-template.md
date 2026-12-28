@@ -46,9 +46,9 @@ flowchart TB
 
 | 装配档位 | 适用业务场景 | 多租户与 AI 策略 | 官方实证样例 |
 | :--- | :--- | :--- | :--- |
-| **企业 / SaaS 旗舰多租户档** | 客服 RAG、AI SaaS 计费、ChatBI、政企审批中台、AI Agent 评测归因 | 开启多租户（`bootfather.tenant.enabled=true`），仅保留场景必需的 1–2 个 `bootfather-module-*` 插件，摘除无关插件降低攻击面 | 模板 #1–#4、#9（客服、SaaS 计费、ChatBI、合规审批、Agent 评测归因） |
+| **企业 / SaaS 旗舰多租户档** | 客服 RAG、AI SaaS 计费、ChatBI、政企审批中台、AI Agent 评测归因、现代 C+B 双端业务（电商、网校、预约、医疗、餐饮 KDS、招聘 ATS、内容社区、企业 CMS）与现代工作台（CRM、ERP/WMS） | 开启多租户（`bootfather.tenant.enabled=true`），仅保留场景必需的 1–2 个 `bootfather-module-*` 插件，摘除无关插件降低攻击面 | 模板 #1–#4、#9–#19（15 套旗舰级企业与商业应用模板） |
 | **纯金融 / 传统业务零 AI 精简档** | 聚合支付中台、财务对账、传统 ERP/CRM | **完全不引入 `bootfather-core-ai` 与 `bootfather-ai-adapter-springai`**，并通过 ArchUnit + Classpath 测试校验零大模型依赖 | 模板 #5（微信/支付宝/Stripe 收银与 T+1 对账） |
-| **极简单租户入门与科研档** | 个人/小组工具、垂直效率应用、高校科研与课设参考 | 默认 `bootfather.tenant.enabled=false`（支持通过 `BF_TENANT_ENABLED=true` 一行热切多租户），去除冗余插件，10 分钟可读懂全栈链路 | 模板 #6–#8（AI 文档笔记、动态表单工单、科研助教） |
+| **极简单租户入门与科研档** | 个人/小组工具、垂直效率应用、乡村振兴助农与高校科研参考 | 默认 `bootfather.tenant.enabled=false`（支持通过 `BF_TENANT_ENABLED=true` 一行热切多租户），去除冗余插件，10 分钟可读懂全栈链路 | 模板 #6–#8、#20（AI 文档笔记、动态表单工单、科研助教、国密溯源助农商城） |
 
 ### Step 2：集中化定制客户品牌（零散落硬编码）
 - **后端**：在模板的 `application.yml` 或 `.env` 中覆写 `bootfather.brand.*`（`name`、`subtitle`、`homepage`），OpenAPI/Scalar 标题与 `/api/v1/public/meta` 自动同步更新；
@@ -76,7 +76,7 @@ flowchart TB
 ### Step 6：执行发布级双门禁 + 安全合规终审
 1. 复用 `ArchitectureGuardTest` 校验行业模块同样遵守 AI 防腐层、分层隔离与 Jakarta EE 11 纯净性；
 2. 确认所有默认演示密码与开发 Webhook 密钥在生产配置中均要求通过环境变量注入；
-3. 执行全量门禁测试并输出清洁无加密源码交付包：
+3. 执行全量门禁测试（可选 `pnpm build:demo` 构建基于 MSW v2 的纯前端独立交互演示包，生产常规构建自动通过零残留门禁彻底剔除模拟代码）并输出清洁无加密源码交付包：
 
 ```bash
 mvn clean test

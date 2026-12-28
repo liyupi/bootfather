@@ -5,7 +5,7 @@
 ## 当前进度
 
 - **当前已完成阶段**：**Stage 9 + v1.2.x 企业级深度红队加固完成**
-- **发布版本**：`1.2.0`（`v1.2.8+` 持续加固版：全 15 个 Maven 模块 + `ui-admin` Vue 3.5+ 前端 44 个 SFC + `ai-coding-kit` + 双库 `V1..V14` 50 张核心与插件表；已完整支撑 8 套商业模板零分叉扩展落地）
+- **发布版本**：`1.2.0`（`v1.2.8+` 持续加固版：全 15 个 Maven 模块 + `ui-admin` Vue 3.5+ 前端与 MSW v2 离线静态演示及生产零残留门禁 + `ai-coding-kit` + 双库 `V1..V14` 50 张核心与插件表；已完整支撑 20 套商业与实战模板零分叉扩展落地）
 - **Git 仓库地址**：[github.com/liyupi/bootfather](https://github.com/liyupi/bootfather)（MIT 永久开源免费商用）
 - **历史 GA 基线验收报告**：[DELIVERY_REPORT.md](./DELIVERY_REPORT.md)（`v1.0.0-ga` 首发里程碑快照，后续持续加固见本页与 Git Tag）
 
@@ -48,4 +48,4 @@
 | Stage 6 | `v0.6.0-ai-mcp-agent` | ✅ 已通过 | 双向受控 MCP（鉴权/越权阻断/步数熔断/远程发现）+ Spring AI Alibaba 2.1 `StateGraph` 断点续传（65/65 测试） |
 | Stage 7 | `v0.7.0-lowcode-gen` | ✅ 已通过 | 动态表单 DSL + 自然语言生成 + FreeMarker 双库代码生成器（真 `javac` 编译通过）+ `ai-coding-kit`（68/68 测试） |
 | Stage 8 | `v0.8.0-biz-plugins` | ✅ 已通过 | 5 大可插拔扩展模块（AI Bridge / ChatBI AST / Pay / Social SSO / Workflow HITL）与可逆卸载验收（115/115 测试） |
-| Stage 9 | `v1.0.0-ga` → `v1.2.8+` | ✅ 已通过 | 双库 `V1..V14`（50 表）+ DM8/金仓全量脚本、200 并发虚拟线程压测（零 Carrier 钉扎死锁）、SSE 异常内容协商与 `NoticeSseHub` 滑动淘汰加固、6 重防回归门禁（279+ 项测试）、CI/Renovate、独立合规终审、全链路视觉回归，并零拷贝支撑全部 8 套商业模板通过 MySQL 8 & PG 17 双库验证 |
+| Stage 9 | `v1.0.0-ga` → `v1.2.8+` | ✅ 已通过 | 双库 `V1..V14`（50 表）+ DM8/金仓全量脚本、200 并发虚拟线程压测（零 Carrier 钉扎死锁）、SSE 异常内容协商与 `NoticeSseHub` 滑动淘汰加固、前端 MSW v2 离线静态演示与生产零残留门禁、6 重防回归门禁（279+ 项测试）、CI/Renovate、独立合规终审、全链路视觉回归，并零拷贝支撑全部 20 套商业与实战模板通过 MySQL 8 & PG 17 双库及四端响应式验证 |
